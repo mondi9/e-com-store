@@ -1,0 +1,84 @@
+{% extends "base_help.html" %}
+{% load static %}
+{% block title %}Help Center{% endblock %}
+{% block content %}
+   
+<style>
+  div#quick-links a:link{
+      color: red !important;
+  }
+
+  div#quick-links a:visited{
+      color:green !important;
+  }
+
+  div#quick-links a:hover{
+      color:blue !important;
+  }
+
+  div#quick-links a:active{
+   color:blue !important;
+}
+  h1 ,h3{
+   color:blue !important;
+}
+
+</style>
+
+
+
+<div class="fade-in">
+  <h1 class="text-center  w3-mb-3"><i class="bi bi-question-circle"></i>Help Center</h1>
+<h3 class="fw-bold mb-3 text-center">Frequently Asked Questions</h3>
+<p class="text-center text-muted mb-4">Click on a question to see the answer.</p>
+
+<div class="accordion" id="faqAccordion">
+    {% for faq in faqs %}
+    <div class="accordion-item card-faq mb-2">
+        <h2 class="accordion-header" id="heading{{ faq.id }}">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ faq.id }}" aria-expanded="false" aria-controls="collapse{{ faq.id }}">
+                {{ faq.question }}
+            </button>
+        </h2>
+        <div id="collapse{{ faq.id }}" class="accordion-collapse collapse" aria-labelledby="heading{{ faq.id }}" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+                {{ faq.answer|safe }}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No FAQs available yet.</p>
+    {% endfor %}
+</div>
+
+
+  
+  <!-- <div class="card p-3 mb-3">
+    <h5> How do I place an order?</h5>
+    <p>Browse & add to cart.</p>
+    <p>Checkout & Pay.</p>
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h5>Track my order</h5>
+    <p>Go to my Account & Orders.</p>
+  </div>
+
+  <div class="card p-3 ">
+    <h5>Refund Policy</h5>
+    <p>Refunds take 3-7 business days</p>
+  </div>
+
+</div> -->
+
+<hr class="my-4 text-secondary">
+<h3 class="mb-3">Quick Links</h3>
+<div class="list-group" id="quick-links">
+    <a href="{% url 'shipping' %}" class="list-group-item">Shipping Information</a>
+    <a href="{% url 'refund' %}" class="list-group-item">Returns & Refunds</a>
+    <a href="{% url 'terms_condition' %}" class="list-group-item">Terms & Conditions</a>
+    <a href="{% url 'privacy' %}" class="list-group-item">Privacy Policy</a>
+    <a href="{% url 'contact' %}" class="list-group-item">Contact Support</a>
+</div>
+
+{% endblock %}

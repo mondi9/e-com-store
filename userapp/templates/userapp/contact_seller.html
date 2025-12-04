@@ -1,0 +1,44 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saller contact</title>
+    <script src="{% static 'fontawesomefree/js/all.min.js' %}"></script>
+    <link href="{% static 'fontawesomefree/css/all.min.css' %}" rel="stylesheet" type="text/css">
+     <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'my_css/w3.css' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+</head>
+<body>
+<div class="contact-saller  container mt-5 p-3 shadow-lg rounded-3">
+   <div class=" row">
+       <div class="col-12 col-md-10 m-auto">
+           <h2 class="text-center text-dark  px-2 fs-3 fw-bold">Contact Seller</h2>
+    <hr class="bg-dark mb-2 border-primary opacity hr-style">
+    <p class="text-center text-white">You can contact the seller of this product by filling out the form below.</p>
+    <p class="text-center text-white">Please provide a subject and message to the seller.</p>
+    <form method="post" action="{% url 'contact_seller_view' products.id %}">
+        {% csrf_token %}
+       <div class="mb-3">
+         <label class="d-inline-block mb-2 text-white">Subject:</label><br>
+           {{form.subject}}
+      </div>
+      <div class="mb-3">
+         <label class="d-inline-block mb-2 text-white">Message:</label><br>
+           {{form.message}}
+      </div>
+      <button  class="btn btn-primary text-white p-2 mb-2 btn-lg w-100  shadow  ">Send</button>
+    </form>
+       </div>
+   </div>
+
+</div>
+    
+<!-- Bootstrap Bundle JS (includes Popper) -->
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

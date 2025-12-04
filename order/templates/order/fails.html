@@ -1,0 +1,28 @@
+{% extends 'auth_base.html' %}
+
+{% block content %}
+<div class="container mt-4 text-center">
+    <h2 class="text-danger"> Payment Failed!</h2>
+    <h2 class="text-danger">Payment Failed</h2>
+    <p class="text-info">Sorry, we could not verify your payment.</p>
+
+    <div class="row justify-content-center text-center">
+    
+    <div  class="col-md-6  mt-3">
+      <a href="{% url 'order_list' %}">Back to Orders</a>
+    
+    </div>
+    <div class="col-md-6   mt-3">
+        <a href="{% url 'home' %}" class="btn btn-primary">
+            Back to Home
+        </a>
+    </div>
+    
+    
+    </div>
+</div>
+
+
+
+
+    {% endblock %}

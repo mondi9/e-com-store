@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load static %}
+{% load cart_extras %}  
+
+{% block title %}My Shopping Cart{% endblock title %}
+
+{% block content %}
+
+<div class="container py-4">
+    <h2 class="mb-4">
+        My Shopping Cart 
+        <span class="badge bg-primary">{{ cart_count }}</span>
+    </h2>
+
+    {% for item in cart_items %}
+        {% if not item.product %}
+            <p class="w3-text-red">Missing product for cart item ID {{ item.id }}</p>
+        {% endif %}
+    {% endfor %}
+
+    {% if not cart_items %}
+        <p class="w3-text-red">Your cart is empty.</p>
+    {% endif %}
+    {% if not total_amount %}
+        <p class="w3-text-red">Total amount is not available.</p>
+    {% endif %}
+    {% if not user.is_authenticated %}
+        <p class="w3-text-red">Please log in to view your cart.</p>
+    {% endif %}
+    {% if user.is_authenticated %}
+        <p class="w3-text-blue">Welcome, {{ user.customer.name }}!</p>
+    {% else %}
+        <p class="w3-text-red">Please log in to view your cart.</p>
+    {% endif %}
+    {% if user.is_authenticated and user.customer.role.is_seller %}
+        <p class="w3-text-green">You are a verified seller.</p>
+    {% endif %}
+    {% if user.is_authenticated and user.customer.role.is_seller and not cart_items %}
+        <p class="w3-text-red">Your cart is empty. Please add products to your cart.</p>
+    {% endif %}
+    {% if user.is_authenticated and user.customer.role.is_seller and cart_items %}
+        <p class="w3-text-green">You have items in your cart.</p>
+    {% endif %}
+
+    {% if cart_items %}
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Product</th>
+                        <th>Image</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td>
+                                <img src="{{ item.product.image.url }}" 
+                                     alt="{{ item.product.name }}" 
+                                     style="width: 60px;">
+                            </td>
+                            <td>₦{{ item.product.price }}</td>
+                            <td>
+                                <form method="post" action="{% url 'update_cat_item_quantity' item.id %}" class="d-flex align-items-center">
+                                    {% csrf_token %}
+                                    <input type="number" name="quantity" value="{{ item.quantity }}" 
+                                           class="form-control form-control-sm me-2" 
+                                           style="width: 80px;" min="1">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                                </form>
+                            </td>
+                            <td>₦{{ item.quantity|multiply:item.product.price }}</td>
+                            <td>
+                                <form method="post" action="{% url 'remove_cat_item' item.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="text-end mt-3">
+            <h5>Total: ₦{{ total_amount }}</h5>
+            <p class="text-muted">Items in cart: {{ cart_count }}</p>
+            <a href="{% url 'checkout' %}" class="btn btn-success mt-2">Proceed to Checkout</a>
+        </div> 
+    {% else %}
+        <div class="alert alert-info">
+            Your cart is empty. <a href="{% url 'product_list' %}">Continue shopping</a>.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

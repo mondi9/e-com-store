@@ -1,0 +1,28 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Email Verification</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'my_css/w3.css' %}">
+    <script src="{% static 'fontawesomefree/js/all.min.js' %}"></script>
+    <link href="{% static 'fontawesomefree/css/all.min.css' %}" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <h2>Hello {{ user.username }},</h2>
+    <p>Thank you for signing up with E-TRADE-BATA!</p>
+    <p>Please click the link below to verify your email address:</p>
+    <p><a href="{{ verify_url }}">{{ verify_url }}</a></p>
+    <p>If you did not register, please ignore this email.</p>
+    <br>
+    <p>Regards,<br>E-TRADE-BATA Team</p>
+    <p class="text-center">If you have any questions, feel free to contact our support team.</p>
+    <p class="text-center">Thank you for choosing E-TRADE-BATA!</p>
+  <!-- Bootstrap Bundle JS (includes Popper) -->
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

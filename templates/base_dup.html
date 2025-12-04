@@ -1,0 +1,2676 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>E TRADE-BATA</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'my_css/w3.css' %}">
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+    <link rel="stylesheet" href="{% static 'jmj_style/home.css' %}">
+    <link rel="stylesheet" href="{% static 'my_css/product.css' %}">
+    <script src="{% static 'fontawesomefree/js/all.min.js' %}"></script>
+    <link href="{% static 'fontawesomefree/css/all.min.css' %}" rel="stylesheet" type="text/css">
+
+<style>
+    /* This is Carousel for product images */
+    .carousel-container {
+        display: flex;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+      .product {
+        flex: 0 0 auto;
+        padding: 10px;
+      }
+      .product-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 10px;
+        background: #fff;
+        text-align: center;
+        height: 100%;
+      }
+      .product img {
+        max-width: 100%;
+        height: 150px;
+        object-fit: contain;
+      }
+      .product-name {
+        font-weight: bold;
+        font-size: 1rem;
+        margin-top: 8px;
+      }
+      .product-price {
+        color: green;
+        font-size: 0.9rem;
+      }
+    
+      /* Responsive items per screen */
+      @media (min-width: 1200px) {
+        .product { width: calc(100% / 7); }
+      }
+      @media (min-width: 768px) and (max-width: 1199px) {
+        .product { width: calc(100% / 4); }
+      }
+      @media (max-width: 767px) {
+        .product { width: calc(100% / 2); }
+      }
+    
+</style>
+</head>
+<body>
+<!--header start here-->
+    <header>
+    <div class="main-navbar shadow-sm sticky-top"><!--main-navbar here-->
+        <div class="top-navbar">
+            <div class="container-fluid">
+
+                <div class="row">
+                    <div class="col-md-2 my-auto d-none d-sm-none d-md-block d-lg-block">
+                        <h5 class="brand-name text-white">E TRADE-BATA</h5>
+                    </div>
+
+                    <div class="col-md-5 my-auto">
+                        <form method="GET" action="{% url 'product_list' %}" role="search">
+                            {% csrf_token %}
+                            <div class="input-group">
+                                <input type="search" name="q" value="{{ query }}" placeholder="Search your product" class="form-control"/>
+                                <button class="btn  bg-warning"  type="submit"> 
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="col-md-5 my-auto">
+                        <ul class="nav justify-content-end">
+                             <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="my-navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa fa-user ps-1 text-dark"></i> Account </a>
+                                <ul class="dropdown-menu" aria-labelledby="my-navbarDropdown">
+                                <li class="dropdown-item"><a class="dropdown-item text-bg-info rounded-1 " href="{% url 'login' %}"> Sign in</a></li>
+                                <li><a class="dropdown-item" href="{% url 'user_customer_dashboard'%}"><i class="fa fa-user"></i> Profile</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="fa fa-list"></i> My Orders</a></li>
+                                <li><a class="dropdown-item" href="{% url 'cart_list_view' %}"><i class="fa fa-shopping-cart"></i> My Cart</a></li>
+                                <li><a class="dropdown-item" href="{% url 'logout_confirmation' %}"><i class="fa fa-sign-out"></i> Logout</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="my-navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-question"></i> Help</a>
+                                <ul class="dropdown-menu" aria-labelledby="my-navbarDropdown">
+                                    <li><a class="dropdown-item" href="#"> Help Center</a></li>
+                                    <li><a class="dropdown-item" href="#"> Place an Orders</a></li>
+                                    <li><a class="dropdown-item" href="#"> Payment Option</a></li>
+                                    <li><a class="dropdown-item" href="#"> Track an Order</a></li>
+                                    <li><a class="dropdown-item" href="#"> Cancel an Order</a></li>
+                                    <li><a class="dropdown-item" href="#"> Returns & Refunds</a></li>
+                                    <li><a class="dropdown-item" href="#"> Report a Product</a></li>
+                                    <li class="p-3 bg-white"><a class="dropdown-item bg-info rounded text-white" href="#"> Live Coming Soon</a></li>
+                                </ul>
+                            </li>
+
+                            
+                            <li class="nav-item">
+                                <a class="nav-link text-warning" href="#">
+                                    <i class="fa fa-shopping-cart"></i> Cart (0)
+                                </a>
+                            </li>
+
+                           
+
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!--navigation start here-->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand d-block d-sm-block d-md-none d-lg-none" href="#">
+                    
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'home' %}">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">All Categories</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">New Arrivals</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Featured Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Electronics</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Fashions</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Accessories</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Ship with us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Appliances</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'become_seller' %}">Become a Seller</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav><!--navigation end here-->
+    </div><!--main-navbar end-->
+</header>
+<!--header end here-->
+{% if messages %}
+<div class="container mt-3">
+  {% for message in messages %}
+    <div class=" bg-green rounded p-2">
+      {{ message }}
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+    <main class="container my-4 ">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <!--app download and news subscribe section start here-->
+
+    <div class="container-fluid bg-primary text-center text-white  p-2"> 
+        <div class="row">  
+            <div class="col-md-4 col-lg-3">
+                <h2 class="text-white">E-TRADE-BATA</h2>  
+            </div>
+
+            <div class="col-md-4 col-lg-5">
+                <h4></h4>
+                <p class="small">Subscribe to our newsletter to get updates on our latest offers!</p>
+                <form class="row p-2 m-auto" action="#" method="post">
+                {% csrf_token %}
+
+                <div class=" container mx-auto my-md-0 my-sm-0 p-0 p-sm-0 p-md-0">
+                    <div class="btn-group" role="group" aria-label="Basic checkbox toggle button group">
+                        <div class="col-md-8">
+                            <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address" aria-describedby="basic-addon1">
+                        </div>
+                    <div class="col-md-4 d-block d-md-inline  w-md-auto">
+                        <button type="submit" class="btn btn-warning">Subscribe</button></div>
+                    </div> 
+                </div>
+
+                </form>
+            </div>
+
+            <div class="col-md-4 col-lg-4">
+                <h4 class="text-white">DOWNLOAD E-TRADE-BATA FREE APP</h4>
+                <p class="">Get access to exclusive offers!.</p>
+                <div class="row">
+                    <div class="col-6 my-col">
+                        <a href="#"><i class="fa-brands fa-apple fs-5 fw-bold  text-white"></i></a>
+                        <span class="text-white">Download On</span>
+                        <span class="text-warning">App Store</span>
+                    </div>
+                    <div class="col-6 my-col">
+                        <a href="#"><i class="fa-brands fa-google-play fs-5 fw-bold text-white"></i></a>
+                        <span class="text-white">Get IT ON</span>
+                        <span class="text-warning"> Google Play</span>
+                    </div>
+
+                </div>
+        </div>
+     </div>
+    </div> <!--app download and news subscribe section end here-->
+    <!--footer section start here-->
+    <footer class="bg-light text-center text-md-center ">
+        <div class="container-fluid p-md-4 text-center bg-secondary"><!--container for all footer items start here-->
+             <div class="container footer-second-container text-center text-sm-start" style="height: auto; margin:auto">
+                <div class="row text-white"> <!--row containing all the footer link start here-->
+                    <div class="col-md-4  my_ul">
+                        <h5 class="text-uppercase lead ">Help Center</h5>
+                        <ul class="list-unstyled">
+                            <li class=""><a class="text-decoration-none" href="#">Chat with us</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">Help Center</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">Contact Us</a></li>    
+                        </ul>
+                        <h5 class="text-uppercase lead ">Useful Links</h5>
+                        <ul class="list-unstyled">
+                            <li class=""><a class="text-decoration-none" href="#">Service Center</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">How to shop on E-TRADE-BATA?</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">Delivery options and timelines</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">How to return a product on E-TRADE-BATA?</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">Corporate and bulk purchases</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">Report a Product</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">Dispute Resolution Policy</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">Returns & Refund Timeline</a></li>
+                        
+                        </ul>
+                    </div>
+    
+                <div class="col-md-4 my-auto my_ul">
+                    <h5 class="text-uppercase lead">about E-TRADE-BATA</h5>
+                    <ul class="list-unstyled">
+                        <li class=""><a class="text-decoration-none" href="#" class="me-4 text-reset">About us</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">E-TRADE-BATA  careers</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">Terms and Conditions</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">Privacy Policy</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">E-TRADE-BATA Store Credit Terms & Conditions</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">Official Stores</a></li>
+                    </ul>
+                    
+               </div>
+    
+                <div class="col-md-4 my_ul">
+                    <h5 class="text-uppercase lead ">Follow Us</h5>
+                    <ul class="list-unstyled">
+                        <li class=""><a class="text-decoration-none" href="#" class="">Facebook</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">Instagram</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">Twitter</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">TikTok</a></li>
+                    </ul>
+    
+                </div>
+                <p class="text-white lead text-center">payment method and partternship</p>
+            <div class="d-flex justify-content-evenly flex-wrap justify-content-center mb-2">
+            <div class="">
+                 <img src="{% static 'app-images/payment.png' %}" alt="Payment" class="img-fluid">
+                </div>
+
+               <div class="">
+                 <img src="{% static 'app-images/partnership.png' %}" alt="Partnership" class="img-fluid">
+            </div>
+
+            <div class="">
+            <img src="{% static 'app-images/partnership.png' %}" alt="Partnership" class="img-fluid">
+        </div>
+
+         <div class="">
+           <img src="{% static 'app-images/partnership.png' %}" alt="Partnership" class="img-fluid">
+        </div>
+        </div>
+
+            </div><!--row containing all the footer link end here-->
+        </div>
+        
+<!--payment method position-->
+    <hr class="text-dark" style="height: 1px; background-color: #000;">
+
+    <ul class="d-flex justify-content-center align-items-center list-unstyled  my_ul">
+        <li class="me-4 "><a class="text-decoration-none" href="$">OPAY</a></li>
+        <li class=""> <a  class="text-decoration-none" href="">DELIVERY</a></li>
+    </ul>
+
+        <div class="text-center p-3 m-0  text-white">
+            © 2025 E-TRADE-BATA. All rights reserved.
+        </div>
+    </div><!--container for all footer items start here-->
+</footer>
+    <!--footer section start here-->
+    
+    <!-- Bootstrap Bundle JS (includes Popper) -->
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+
+
+</html>
+
+<!-- Home Page -->
+
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block content %}   
+
+<section class="container-fluid banner-section-container bg-info mx-0 p-0 mt-0">
+ <h1 class="text-center text-white pt-4">Welcome to JMJ STORE</h1> 
+</section>
+<!--
+
+
+<section class="container top_section-1" style="height:auto;">
+<h3 class="text-center text-dark bg-primary p-2 mb-0  rounded-1">Newest product</h3>
+
+ <div class="row g-2 ">   
+     {% for product in products %}
+         <div class="col-md-2 p-1 mx-1 bg-light">
+             <a href="{% url 'product_details' product.id %}">
+                 <div class="p-1 card">
+                     {% if product.is_available %}
+                         <p class="bg-info text-dark">New</p>
+                     {% endif %}
+                     
+                     {% if product.image %}
+                         <img src="{{ product.image.url }}" 
+                         alt="product.name" class="rounded-1 img-fluid product-image" style="width: 100%; height:200px; object-fit: cover;">
+                     {% else %}
+                         <p class="bg-danger">No image found</p>
+                     {% endif %}
+
+                 </div>
+                 <div class="p-3">
+                     <p class="card-body text-dark">Name: {{ product.name }}</p>
+                     <p class="card-body text-secondary">Price: {{ product.price }}</p>
+
+                 </div>
+             </a>
+         </div>
+     {% endfor %} 
+
+ </div>     
+</section> -->
+
+<!-- Carousel is being worked on below -->
+<section class="container-fluid banner-section-container bg-info mx-0 p-0 mt-0">
+<div class="d-flex align-items-center">
+  <!-- Left Button -->
+  <button id="prevBtn" class="btn btn-outline-primary me-2" disabled>&lt;</button>
+
+  <!-- Carousel Content -->
+  <div class="carousel-container flex-nowrap" id="productCarousel">
+    {% for product in products %}
+      <div class="product">
+        <div class="product-card">
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          <div class="product-name  text-success">{{ product.name }}</div>
+          <div class="product-price">${{ product.price }}</div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Right Button -->
+  <button id="nextBtn" class="btn btn-outline-primary ms-2">&gt;</button>
+</div>
+
+<script>
+const productCarouselContainer = document.getElementById("productCarousel");
+
+  function getItemWidth() {
+    return container.querySelector(".product").offsetWidth;
+  }
+
+  function updateButtons() {
+    const maxScrollLeft = container.scrollWidth - container.clientWidth;
+    prevBtn.disabled = container.scrollLeft <= 0;
+    nextBtn.disabled = container.scrollLeft >= maxScrollLeft - 1;
+  }
+
+  nextBtn.addEventListener("click", () => {
+    productCarouselContainer.scrollBy({ left: getItemWidth(), behavior: "smooth" });
+  });
+
+  prevBtn.addEventListener("click", () => {
+    productCarouselContainer.scrollBy({ left: -getItemWidth(), behavior: "smooth" });
+  });
+
+productCarouselContainer.addEventListener("scroll", updateButtons);
+  window.addEventListener("resize", updateButtons);
+  window.addEventListener("load", updateButtons);
+</script>
+
+
+</section>
+
+  {% endblock %}
+
+<!-- Add to cart  -->
+
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>E TRADE-BATA</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'my_css/w3.css' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'jmj_style/dashboard.css' %}">
+    <script src="{% static 'fontawesomefree/js/all.min.js' %}"></script>
+    <link href="{% static 'fontawesomefree/css/all.min.css' %}" rel="stylesheet" type="text/css">
+    
+</head>
+<body>
+<div class=" container-fluid">
+   <div class="row"><!--row container-->
+     <!-- sidebar -->
+     <div class="col-md-3 bg-light border-end vh-100 pt-4">
+         <h3 class="text-center">My Dashboard</h3>
+               <div class="text-center ">
+              {% if customer.profile_image %}
+                  <img src="{{ customer.profile_image.url }}" class="img-thumbnail  user_profile_image " alt=" picture">
+                {% else %}
+                   <img src="{% static 'default_profile.png' %}" class="img-thumbnail user_profile_image "  alt=" picture">
+                {% endif %}
+            <h5 class="mt-2">Welcome!. {{ customer.user.username }}</h5>   
+         </div>
+         
+         <ul class="nav flex-column nav-pills">
+            <li class="nav-item">
+             <a  class="nav-link active" data-bs-toggle="pill"  href="#profile">View Your Profile  {{customer.user.username}}</a>
+            </li>
+        
+            <!-- Shared nav links for all users -->
+    <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="pill" href="#order">Orders</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="pill" href="#payments">Payments</a>
+    </li>
+   
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'edit_customer_profile' %}">Edit Profile</a>
+    </li>
+      
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'logout_confirmation' %}">Logout</a>
+    </li>
+    <!-- ############################################################ -->
+    <!-- Only for sellers -->
+
+       {% if is_seller %}
+         <li class="nav-item">
+         <a class="nav-link" href="{% url 'add_new_product' %}">Add New Items</a>
+         </li>
+      {% endif %}
+
+       {% if recent_product %}
+       <li class="nav-item">
+           <a href="{% url 'edit_seller_product' recent_product.pk %}" class="btn btn-warning">
+           Edit Recent Product
+          </a>
+         </li>
+    {% else %}
+         <p>You have no products yet.</p>
+         
+   {% endif %}
+   
+
+   <!-- Only for sellers end here -->
+   <!-- ############################################################ -->
+
+      <li class="nav-item">
+            <a class="nav-link" href="{% url 'home' %}">Back to Home</a>
+      </li>
+    
+         </ul>
+     </div>
+    
+        <!--main content-->
+        <div class="col-md-9 pt-4"><!--main content column-->
+            <div class="tab-content"><!--tab  container-->
+            <!--Profile overview-->
+            <div class="tab-pane fade show" id="profile">
+            <h3>Profile Information</h3>
+                <table class="table table-bordered mt-3">
+
+                    <tr>
+                   <th>Names <td>{{ customer.first_name }} {{ customer.last_name }}</td></th>
+                   </tr>
+                   
+                   <tr>
+                   <th>Email <td>{{ customer.user.email }}</td></th>
+                   </tr>
+
+                   <tr>
+                   <th>Phone <td>{{ customer.phone }}</td></th>
+                   </tr>
+
+                   <tr>
+                   <th>Gender <td>{{ customer.gender}}</td></th>
+                   </tr>
+
+                   <tr>
+                   <th>Address <td>{{ customer.address }}</td></th>
+                   </tr>
+
+                <tr>
+                   <th>Status <td>{{ customer.status }}</td></th>
+                </tr>
+            </table>
+                  <!-- Buyer/Seller Conditional -->
+                    {% if is_seller %}
+                        <h4 class="mt-4">Your Products ({{ product_count }})</h4>
+                        {% if seller_products %}
+                            <ul class="list-group mb-3">
+                                {% for product in seller_products %}
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        {{ product.name }} - ${{ product.price }}
+                                        <small class="text-muted">{{ product.created_date|date:"Y-m-d" }}</small>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                            {% if products %}
+                                <p><strong>Most Recent Product:</strong> {{ products.name }} - ${{ products.price }}</p>
+                            {% endif %}
+                        {% else %}
+                            <p>You have no products yet.</p>
+                        {% endif %}
+                    {% else %}
+                        <div class="alert alert-info mt-4">
+                            You are currently a <strong>buyer</strong>.
+                            Want to sell products? <a href="{% url 'become_seller' %}">Apply to become a seller</a>.
+                        </div>
+                    {% endif %}
+            </div>
+            
+                <!-- Order Tab-->
+            <div class="tab-pane fade " id="order">
+                  <h3>Order History</h3>
+            <table class="table table-bordered">
+               <thead>
+                  <tr>
+                     <td>Customer</td>
+                     <th>Order ID</th>
+                     <th>Phone</th>
+                     <th>Quantity</th>
+                     <th>Status</th>
+                     <th>Adress</th>
+                     <th>Date</th>
+                  </tr>
+               </thead>
+               <tbody>
+               <h5>{{ order.customer }} </h5>
+               {% for order in orders %}
+                  <tr>
+                     <td>{{ order.order }}</td>
+                     <td>{{ order.phone }}</td>
+                     <td>${{ order.quantity }}</td>
+                     <td>{{ order.get_status_display }}</td>
+                     <td>{{ order.address }}</td>
+                     <td>{{ order.order_at|date:"Y-m-d H:i" }}</td>
+                  </tr>
+               {% empty %}
+                  <tr><td colspan="4">No orders yet.</td></tr>
+               {% endfor %}
+            </tbody>
+         </table>
+         </div>
+            
+               <!--payments Tab-->
+            <div class="tab-pane fade" id="payments">
+               <h3 >Payments Information</h3>
+         <table class="table table-striped">
+         <thead>
+            <tr>
+               <th>Customer</th>
+               <th>Provider</th>
+               <th>Payment Type</th>
+               <th>Amount</th>
+               <th>Expired Date </th>
+               <th>Payment Date</th>
+               <th>Updated Date </th>
+               <th>Status</th> 
+            </tr>
+         </thead>
+      <tbody>
+      {% for payment in payments %}
+         <tr>
+           <td>{{ payment.customer }}</td>
+           <td>{{ payment.provider }}</td>
+           <td>{{ payment.get_payment_type_display }}</td>
+           <td>${{ payment.amount }}</td>
+           <td>{{ payment.expired_date}}</td>
+           <td>{{ payment.payment_date|date:"Y-m-d" }}</td>
+           <td>{{ payment.updated_date }}</td>
+           <td>{{ payment.get_status_display }}</td>
+           
+         </tr>
+      {% empty %}
+            <tr><td colspan="5">No payments found.</td></tr>
+      {% endfor %}
+  </tbody>
+   </table>
+   </div>  
+   </div><!--tab  container end here-->
+   </div><!--main content column end here-->
+   </div><!--row end here--> 
+</div>
+ <!-- Bootstrap Bundle JS (includes Popper) -->
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
+
+<!-- Cart list view -->
+{% extends "base.html" %}
+{% load static %}
+{% load cart_extras %}  
+
+{% block title %}My Shopping Cart{% endblock title %}
+
+
+{% block content %}
+
+<div class="container py-4">
+    <h2 class="mb-4">My Shopping Cart</h2>
+
+    {% for item in cart_items %}
+    {% if not item.product %}
+        <p class="w3-text-red">Missing product for cart item ID {{ item.id }}</p>
+    {% endif %}
+    {% endfor %}
+
+    {% if not cart_items %}
+        <p class="w3-text-red">Your cart is empty.</p>
+    {% endif %}
+    {% if not total_amount %}
+        <p class="w3-text-red">Total amount is not available.</p>
+    {% endif %}
+    {% if not user.is_authenticated %}
+        <p class="w3-text-red">Please log in to view your cart.</p>
+    {% endif %}
+    {% if user.is_authenticated %}
+        <p class="w3-text-blue">Welcome, {{ user.customer.name }}!</p>
+    {% else %}
+        <p class="w3-text-red">Please log in to view your cart.</p>
+    {% endif %}
+    {% if user.is_authenticated and user.customer.role.is_seller %}
+        <p class="w3-text-green">You are a verified seller.</p>
+    {% endif %}
+    {% if user.is_authenticated and user.customer.role.is_seller and not cart_items %}
+        <p class="w3-text-red">Your cart is empty. Please add products to your cart.</p>
+    {% endif %}
+    {% if user.is_authenticated and user.customer.role.is_seller and cart_items %}
+        <p class="w3-text-green">You have items in your cart.</p>
+    {% endif %}
+
+    {% if cart_items %}
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Product</th>
+                        <th>Image</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td><img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" style="width: 60px;"></td>
+                            <td>₦{{ item.product.price }}</td>
+                            <a href="{url  ' cart_list_view' }"></a>
+                            <td>
+                                <form method="post" action="{% url 'update_cat_item_quantity' item.id %}" class="d-flex align-items-center">
+                                    {% csrf_token %}
+                                    <input type="number" name="quantity" value="{{ item.quantity }}" class="form-control form-control-sm me-2" style="width: 80px;" min="1">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                                </form>
+                            </td>
+                            <td>₦{{ item.quantity|multiply:item.product.price }}</td>
+                            <td>
+                                <form method="post" action="{% url 'remove_cat_item' item.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="text-end mt-3">
+            <h5>Total: ₦{{ total_amount }}</h5>
+            <a href="{% url 'checkout' %}" class="btn btn-success mt-2">Proceed to Checkout</a>
+        </div> 
+    {% else %}
+        <div class="alert alert-info">
+            Your cart is empty. <a href="{% url 'product_list' %}">Continue shopping</a>.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+ 
+<!-- Checkout -->
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Checkout</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="product_id" class="form-label">Select Product</label>
+            <select name="product_id" id="product_id" class="form-select" required>
+                <option value="">Choose...</option>
+                {% for product in products %}
+                    <option value="{{ product.id }}">{{ product.name }} - ${{ product.price }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="quantity" class="form-label">Quantity</label>
+            <input type="number" name="quantity" id="quantity" value="1" min="1" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Place Order</button>
+    </form>
+</div>
+{% endblock %}
+{% if error %}
+    <div class="alert alert-danger mt-3">{{ error }}</div>
+{% endif %}
+
+{% if success %}
+    <div class="alert alert-success mt-3">{{ success }}</div>
+{% endif %}
+
+<!-- Order Views -->
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from .models import Order, OrderItem, PaymentDetails
+from product.models import Product
+from jmjapp.models import Customer
+from decimal import Decimal
+
+
+@login_required
+def order(request):
+    """List all orders for the logged-in customer."""
+    customer = get_object_or_404(Customer, user=request.user)
+    orders = Order.objects.filter(customer=customer).order_by('-order_date')
+    
+    for order in orders:
+        order_items = order.items.all()  # Related name from OrderItem model
+        order.total_amount = sum(item.price * item.quantity for item in order_items)
+        
+    return render(request, 'order/order_list.html', {'orders': orders})
+
+
+@login_required
+def order_detail(request, order_id):
+    """Show details for a specific order."""
+    customer = get_object_or_404(Customer, user=request.user)
+    order = get_object_or_404(Order, id=order_id, customer=customer)
+    order_items = order.items.all()  # Related name from OrderItem model
+    
+    # Calculate total amount
+    total_amount = sum(item.price * item.quantity for item in order_items)
+    order.total_amount = total_amount
+    if not order_items:
+        messages.warning(request, "No items found in this order.")
+        return redirect('order')
+
+    return render(request, 'order/order_details.html', {
+        'order': order,
+        'order_items': order_items,
+        'total_amount': total_amount
+    })
+
+
+@login_required
+def checkout(request):
+    """Handle checkout for a single product purchase."""
+    customer = get_object_or_404(Customer, user=request.user)
+
+    if request.method == 'POST':
+        product_id = request.POST.get('product_id')
+        quantity = int(request.POST.get('quantity', 1))
+
+        # Validate product
+        product = Product.objects.filter(id=product_id).first()
+        if not product:
+            messages.error(request, "Product not found.")
+            return redirect('checkout')
+
+        # Validate quantity
+        if quantity < 1:
+            messages.error(request, "Quantity must be at least 1.")
+            return redirect('checkout')
+
+        # Validate profile completion
+        if not customer.phone or not customer.address:
+            messages.warning(request, "Please complete your profile before checking out.")
+            return redirect('edit_customer_profile')
+
+        # Create order and order item
+        order = Order.objects.create(
+            customer=customer,
+            phone=customer.phone,
+            address=customer.address,
+            status='pending'
+        )
+        OrderItem.objects.create(
+            order=order,
+            product=product,
+            quantity=quantity,
+            price=product.price
+        )
+
+        messages.success(request, "Checkout successful! Proceed to payment.")
+        return redirect('payment', order_id=order.id)  # Pass order_id
+
+    # Show available products
+    products = Product.objects.all()
+    return render(request, 'order/checkout.html', {'products': products})
+
+
+@login_required
+def payment(request, order_id):
+    """Handle payment for a specific order."""
+    customer = get_object_or_404(Customer, user=request.user)
+    order = get_object_or_404(Order, id=order_id, customer=customer)
+    order_items = OrderItem.objects.filter(order=order)
+    total_amount = sum(item.get_total_price() for item in order_items)
+
+    if request.method == 'POST':
+        provider = request.POST.get('provider')
+
+        PaymentDetails.objects.create(
+            order=order,
+            amount=Decimal(total_amount),
+            provider=provider,
+            status='completed'
+        )
+
+        order.status = 'shipping'
+        order.save()
+
+        messages.success(request, "Payment completed successfully.")
+        return redirect('success', order_id=order.id)  # Pass order_id
+
+    return render(request, 'order/payment.html', {
+        'order': order,
+        'order_items': order_items,
+        'total': total_amount
+    })
+
+
+@login_required
+def success(request, order_id):
+    """Show success page after payment."""
+    customer = get_object_or_404(Customer, user=request.user)
+    order = get_object_or_404(Order, id=order_id, customer=customer)
+
+    return render(request, 'order/success.html', {'order': order})
+
+
+
+# @login_required
+# def order(request):
+#     try:
+#         # Ensure a Customer profile exists for this login user
+#         customer = Customer.objects.get(user=request.user)
+#     except Customer.DoesNotExist:
+#         messages.error(request, "Customer account not found.")
+#         return redirect('home')
+#     # Fetch all orders related to this login customer
+#     orders = Order.objects.filter(customer=customer).order_by('-order_date')
+#     return render(request, 'order/order_list.html', {'orders': orders})
+
+# @login_required
+# def order_detail(request, order_id):
+#     customer = get_object_or_404(Customer, user=request.user)
+#     order = get_object_or_404(Order, id=order_id, customer=customer)
+#     order_items = order.items.all()  # get all items related to this order
+#     if not order_items:
+#         messages.warning(request, "No items found in this order.") 
+#         return redirect('home')
+#     return render(request, 'order/order_detail.html', {
+#         'order': order,
+#         'order_items': order_items,
+#     })
+
+
+
+# @login_required
+# def checkout(request):
+#     user = request.user
+#     customer = get_object_or_404(Customer, user=user)
+
+#     if request.method == 'POST':
+#         product_id = request.POST.get('product_id')
+#         quantity = int(request.POST.get('quantity', 1))
+
+#         # Validate product
+#         product = Product.objects.filter(id=product_id).first()
+#         if not product:
+#             messages.error(request, "Product not found.")
+#             return redirect('checkout')
+
+#         # Validate quantity
+#         if quantity < 1:
+#             messages.error(request, "Quantity must be at least 1.")
+#             return redirect('checkout')
+
+#         # Validate customer profile
+#         if not customer.phone or not customer.address:
+#             messages.warning(request, "Please complete your profile before checking out.")
+#             return redirect('edit_customer_profile')
+
+#         # Create Order
+#         order = Order.objects.create(
+#             customer=customer,
+#             phone=customer.phone,
+#             address=customer.address,
+#         )
+
+#         # Create Order Item
+#          # Store unit price only
+#         OrderItem.objects.create(
+#             order=order,
+#             product=product,
+#             quantity=quantity,
+#             price=product.price
+#         )
+
+#         messages.success(request, "Checkout successful! Proceed to payment.")
+#         return redirect('payment')  # payment view  name
+
+#     #  show product list 
+#     products = Product.objects.all()
+#     context = {
+#         'products': products,
+#     }
+#     return render(request, 'order/checkout.html', context)
+
+# @login_required
+# def payment(request):
+#     customer = Customer.objects.get(user=request.user)
+#     customer_latest_order = Order.objects.filter(customer=customer).order_by('-id').first()
+
+#     if not customer_latest_order:
+#         messages.warning(request, "No orders found.")
+#         return redirect('order')
+
+#     order_items = OrderItem.objects.filter(order=customer_latest_order)
+#     total_amount = sum(item.get_total_price() for item in order_items)
+
+#     if request.method == 'POST':
+#         provider = request.POST.get('provider')
+#         PaymentDetails.objects.create(
+#             order=customer_latest_order,
+#             amount=Decimal(total_amount),
+#             provider=provider,
+#             status='completed'
+#         )
+#         customer_latest_order.status = 'shipping'
+#         customer_latest_order.save()
+#         messages.success(request, "Payment completed successfully.")
+#         return redirect('success')
+
+#     return render(request, 'order/payment.html', {
+#         'order': customer_latest_order,
+#         'order_items': order_items,
+#         'total': total_amount
+#     })
+
+
+# @login_required
+# def success(request):
+#     return render(request, 'order/success.html')
+<!-- Decorator -->
+from django.shortcuts import redirect,render
+from django.contrib.auth.decorators import login_required
+from functools import wraps
+from django.contrib import messages
+from .models import SellerProfile
+
+
+# i made a new update here
+
+def seller_required(view_func):
+    @wraps(view_func)
+    @login_required
+    def _wrapped_view(request, *args, **kwargs):
+        if not hasattr(request.user, 'customer'):
+            return render(request, 'errors/permission_denied.html', status=403)
+
+        customer = request.user.customer
+
+        # Try to get their SellerProfile
+        seller_profile = SellerProfile.objects.filter(customer=customer).first()
+
+        if not seller_profile:
+            # No seller profile yet → send to Become Seller form
+            messages.warning(request, "You need to apply to become a seller first.")
+            return redirect('become_seller')
+
+        if seller_profile.status != 'approved':
+            # They have applied but not approved yet
+            messages.info(request, "Your seller application is still pending for approval.")
+            return render(request, 'errors/waiting_approval.html', status=403)
+
+        return view_func(request, *args, **kwargs)
+
+    return _wrapped_view
+
+
+
+# def seller_required(view_func):
+#     @wraps(view_func)
+#     def _wrapped_view(request, *args, **kwargs):
+#         # Ensure user is authenticated
+#         if not request.user.is_authenticated:
+#             return redirect('login')
+
+#         # Check if user has a related Customer profile
+#         customer = getattr(request.user, 'customer', None)
+#         if not customer:
+#             return redirect('home')
+
+#         # Check if that customer is a seller
+#         if not customer.is_seller:
+#             return redirect('home')  # Or raise PermissionDenied
+
+#         return view_func(request, *args, **kwargs)
+
+#     return login_required(_wrapped_view)
+
+
+<!-- Order Model -->
+from django.db import models
+import datetime
+from jmjapp.models import Customer # importing the custom user model
+from product.models import Product # importing the product model
+from django.core.validators import MinValueValidator # importing MinValueValidator
+import uuid
+from datetime import date
+from django.apps import apps
+
+# complated good and verified 
+    # product Order  choices
+STATUS_CHOICES = [
+    ('pending', 'Pending'),
+    ('shipping', 'Shipping'),
+    ('delivered', 'Delivered'),
+    ('cancelled', 'Cancelled'),
+]
+
+#product ordered by user or customer models
+class Order(models.Model):
+    customer = models.ForeignKey(Customer, on_delete=models.CASCADE)
+    order_date = models.DateField(default=datetime.date.today)
+    phone = models.CharField(max_length=20, default='', blank=True, null=True)
+    address = models.CharField(max_length=100, default='',blank=True, null=True)
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='pending')
+    
+    def __str__(self):
+        return f'Order {self.id}'
+    
+    # ###################################
+    # the change i made in this model
+    def get_total_amount(self):
+        return sum(item.get_total_price() for item in self.items.all())
+    ########################################################
+    
+    class Meta:
+        db_table = 'order'
+        ordering = ['-order_date']
+        verbose_name_plural = 'orders'
+        verbose_name = 'Order'
+    
+
+# each product ordered by user or customer model
+# stores the price at the time of purchase
+class OrderItem(models.Model):
+    order = models.ForeignKey(Order, related_name='items', on_delete=models.CASCADE)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+    quantity  = models.IntegerField(default=1)
+    price = models.DecimalField(default=0.00, decimal_places=2, max_digits=10)
+    
+    def get_total_price(self):
+        return  self.price * self.quantity 
+    
+    def __str__(self):
+        return f'{self.quantity} of {self.product.name} in Order: {self.order.id}'
+    
+    class Meta:
+        db_table = 'orderitem'
+        ordering = ['-quantity']
+        verbose_name_plural = 'order items'
+        verbose_name = 'Order Item'
+
+
+# payment details of the order
+        
+class PaymentDetails(models.Model):
+    order = models.OneToOneField(Order,related_name='payment_details', on_delete=models.CASCADE)
+    amount = models.DecimalField( decimal_places=2 ,max_digits=10)
+    provider = models.CharField(max_length=100)
+    status = models.CharField(max_length= 10, choices=[('completed','Completed'),('pending','Pending'),('failed','Failed')])
+    added_date = models.DateTimeField(auto_now_add=True)
+    updated_date = models.DateTimeField(auto_now=True)
+    
+    class Meta:
+        db_table = 'payment_details'
+        ordering = ['-added_date']
+        verbose_name_plural = 'payment details'
+    
+    def __str__(self):
+        return f'Payment for Order {self.order.id}'
+    
+    
+PAYMENT_TYPE_CHOICES = [
+    ('credit_card','Credit Card'),
+    ('paypal','PayPal'),
+    ('bank_transfer','Bank Transfer')
+]
+
+# payment status field choice of the customer
+PAYMENT_STATUS_CHOICES = [
+    ('pending','Pending'),
+    ('completed','Completed'),
+    ('failed','Failed'),
+    ('refunded','Refunded'),
+    ('canceled','Canceled'),
+]
+# this stores the payment mothed of the customer
+class  CustomerPayment(models.Model):
+    customer = models.ForeignKey(Customer, related_name='customer_payments',on_delete=models.PROTECT)
+    amount = models.DecimalField(
+        decimal_places=2, 
+        max_digits=10, default=1.00,
+        validators=[MinValueValidator(0.01)])
+    
+    payment_type = models.CharField(
+    max_length=50, 
+    choices=PAYMENT_TYPE_CHOICES,  # <-- correct
+    default='credit_card', 
+    null=False
+)
+    provider = models.CharField(max_length=100)
+    account = models.CharField(max_length=50)
+    expired_date = models.DateField()
+    payment_date = models.DateField(auto_now_add=True)
+    updated_date = models.DateTimeField(auto_now=True)  
+    status = models.CharField(max_length=20, choices=PAYMENT_STATUS_CHOICES,default='pending',db_index=True)
+    transaction_id = models.CharField(
+    max_length=100, 
+    unique=True, 
+    db_index=True, 
+    null=True,   # <-- allow NULL for now
+    blank=True
+)
+    
+    
+    class Meta:
+        db_table = 'customer_payment'
+        verbose_name = 'Customer Payment'
+        verbose_name_plural = 'Customer Payments'
+    
+    def __str__(self):
+        customer_email = self.customer.email if self.customer else "(No Customer)"
+        return f"{self.payment_type} by {self.provider} for {customer_email}({self.status}) {self.transaction_id} "
+    
+    def __str__(self):
+        return self.expired_date < date.today()
+
+
+        <!-- Product Model  -->
+
+
+        from django.db import models
+# Description: This file contains the models for the application.
+from PIL import Image  
+from jmjapp.models  import Customer
+from imagekit.models import ImageSpecField  # type: ignore # Image processing library for Django
+from imagekit.processors import ResizeToFill  # type: ignore # Image processing library for Django
+from django.contrib.auth.models import User 
+
+
+
+
+
+# complated good and verified 
+# category of each product
+class ProductCategory(models.Model):
+    name = models.CharField(max_length=100)
+    description = models.TextField(blank=True, null=True)
+    date_added = models.DateTimeField(auto_now_add=True)
+    date_updated = models.DateTimeField(auto_now=True)
+    
+    
+    class Meta:
+        db_table ='category'
+        ordering = ['-date_added']
+        verbose_name_plural = 'Categories'
+        
+    def __str__(self):
+        return self.name
+    
+    # this method is used to get the default category for a product
+    @staticmethod
+    def get_default_category():
+        return ProductCategory.objects.get_or_create(name='Uncategorized')[0].id
+
+    
+    
+# the product or item we sale model
+class Product(models.Model):
+    name = models.CharField(max_length=100)
+    slug = models.SlugField(max_length=200, db_index=True)
+    category = models.ForeignKey(ProductCategory, related_name='products', on_delete=models.CASCADE, # product relationship with category
+                                 default=ProductCategory.get_default_category)
+    seller = models.ForeignKey(Customer, on_delete=models.CASCADE , related_name='products')
+    created_date = models.DateTimeField(auto_now_add=True)
+    description = models.TextField(max_length=250, default='', blank=True, null=True)   
+    price = models.DecimalField(default=0.00, decimal_places=2,max_digits=10,)    
+    quantity = models.PositiveIntegerField(default=0)
+    image = models.ImageField(upload_to='product_images/')
+    is_sold = models.BooleanField(default=False)
+    is_available = models.BooleanField(default=True)
+    date_update = models.DateTimeField(auto_now=True,null=True,blank=True)
+    thumbnail = ImageSpecField(
+        source='image',
+        processors=[ResizeToFill(150, 150)],
+        format='JPEG',
+        options={'quality': 85}
+    )
+       
+    # image size control from backend
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        img = Image.open(self.image.path)
+        if img.height > 300 or img.width > 300:
+            output_size = (150, 150)
+            # img.thumbnail(output_size)
+            img.thumbnail(output_size)
+            img.save(self.image.path)
+    
+    
+    def __str__(self):
+        return self.name
+    
+    class Meta:
+        db_table ='product'
+        ordering = ['-name']
+        verbose_name_plural = 'products'
+        verbose_name = 'Product'  
+
+# product inventory to know which product is availabel  
+class Inventory(models.Model):
+    product = models.ForeignKey(Product, related_name='inventory', on_delete=models.CASCADE) # product relationship with Inventory
+    quantity = models.PositiveIntegerField(default=0)
+    added_date = models.DateTimeField(auto_now_add=True)
+    updated_date = models.DateTimeField(auto_now=True)
+    deleted_date = models.DateTimeField(null=True, blank=True)
+    status = models.CharField(max_length=100, choices=[
+        ('in_stock', 'In Stock'),
+        ('out_of_stock', 'Out of Stock'),
+        ('discontinued', 'Discontinued')
+    ], default='in_stock')
+    
+    class Meta:
+        db_table = 'inventory'
+        ordering = ['-added_date']
+        verbose_name_plural = 'inventories'
+        verbose_name = 'Inventory'
+        
+    def __str__(self):
+        return f'Inventory for {self.product.name}'
+    
+    
+    
+# adding discount to some product model
+# adding discount to some product for promo
+class Discount(models.Model):
+    name = models.CharField(max_length=100)
+    description = models.TextField(blank=True, null=True)
+    discount_percentage = models.DecimalField(max_digits=5, decimal_places=2)
+    active = models.BooleanField(default=True)
+    product = models.ManyToManyField(Product, related_name='discounts') 
+    start_date = models.DateTimeField()
+    end_date = models.DateTimeField()
+    
+    def __str__(self):
+        return self.name
+    
+    class Meta:
+        db_table = 'discount'
+        ordering = ['-start_date']
+        verbose_name_plural = 'discounts'
+        verbose_name = 'Discount' 
+    
+    
+    
+
+<!-- user cusomer dashboard -->
+@login_required
+def user_customer_dashboard(request):
+    user = request.user
+    customer = get_object_or_404(Customer, user=user)
+
+    products = Product.objects.filter(seller=customer)
+    payments = CustomerPayment.objects.filter(customer=customer).order_by('-payment_date')[:5]
+
+    # defaults (avoid UnboundLocalError)
+    seller_products = []
+    recent_product = None
+    product_count = 0
+    is_seller = False
+    paid_orders = 0
+    pending_orders = 0
+    failed_orders = 0
+
+    # only fetch seller products if approved
+    if hasattr(customer, 'sellerprofile') and customer.sellerprofile.status == 'approved':
+        is_seller = True
+        seller_products = products.order_by('-created_date')
+        product_count = seller_products.count()
+        recent_product = seller_products.first()
+
+    # order stats (apply to all customers, not just sellers)
+        order_stats = Order.objects.filter(customer=customer).aggregate(
+        paid_orders_count=Count('id', filter=Q(payments__status='success'), distinct=True),
+        pending_orders_count=Count('id', filter=Q(payments__status='pending'), distinct=True),
+        failed_orders_count=Count('id', filter=Q(payments__status='failed'), distinct=True),
+    )
+    paid_orders = order_stats['paid_orders_count']
+    pending_orders = order_stats['pending_orders_count']
+    failed_orders = order_stats['failed_orders_count']
+
+    context = {
+        'customer': customer,
+        'products': products,
+        'payments': payments,
+        'is_seller': is_seller,
+        'seller_products': seller_products,
+        'product_count': product_count,
+        'recent_product': recent_product,
+        'paid_orders': paid_orders,
+        'pending_orders': pending_orders,
+        'failed_orders': failed_orders,    # ⚡ fixed naming consistency
+        'all_orders': Order.objects.filter(customer=customer).order_by('-order_date')[:10],
+        
+    }
+    return render(request, 'jmjapp/user_customer_dashboard.html', context)
+    
+
+    
+    
+    <!-- Product details -->
+    {% extends 'base.html' %}
+
+
+{% block title %}{{product.name}}{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4" >
+    <div class="row">
+        <div class="col-md-6">
+            <img src="{{product.image.url}}" alt="{{ product.name }}" class="img-fluid rounded-1" style="width: 100%; height:400px; object-fit: cover;">
+
+        </div>
+        <div class="col-md-6 card  bg-light product-details">
+            <div class="card-body pe-1">
+                <h3 class="text-center text-dark bg-primary p-2 mb-0  rounded-1">Product Details</h3>
+                <h2 class="card-title text-dark">{{ product.name }}</h2>
+                <p class="card-text text-secondary"><strong>Price:</strong> {{ product.price }}</p>
+                <p class="card-text text-secondary"><strong>Seller:</strong> {{ product.seller }}</p>
+                <p class="card-text text-secondary"><strong>Quantity:</strong> {{ product.quantity }}</p>
+                {% if product.description %} 
+                     <p class="card-text text-secondary"><strong>Description:</strong><br>
+                     {{ product.description }}</p>
+                {% endif %}
+
+                {% if request.user.is_authenticated and request.user == product.seller.user %}
+                    <div class="mt-3 p-2 text-white rounded-4 ">
+                        <a href="{% url 'delete_seller_product' product.id %}" class="btn btn-danger btn-sm">Delete</a>
+                        <a href="{% url 'edit_seller_product' product.id %}" class="btn btn-warning btn-sm">Edit</a>
+                    </div>
+                {% else %}
+                    <a href="{% url 'contact_seller_view' product.id %}" 
+                    class="btn btn-info fw-bold text-white">Contact Seller</a>
+                {% endif %}
+        </div>
+    
+           {% if product.is_available and product.quantity > 0 %}
+                <p cclass="text-info p-3"><span class="badge bg-success"><strong>Avialable</strong></p>
+                
+            <!-- add product to cart -->
+                <form method="post" action="{% url 'add_to_cart' product.id %}" class="bg-secondary card">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                    <input type="number" name="quantity" value="1" min="1" class="form-control mb-2" style="width: 100px;">
+                    <button type="submit" class="btn btn-primary">Add to cart</button>
+                </form>
+           {% else %}
+                <p class="text-danger pt-4"><span class="badge bg-danger">Not Available</span></p>
+           {% endif %}
+
+        </div>
+    
+    <!--Related product code start -->
+    <section class="container top_section-1" style="height:auto;">   
+        <h3 class="text-center text-dark bg-info p-2 mb-0  rounded-1">Related product</h3>
+    
+        <div class="row g-2 ">   
+        {% for related_product in related_products %}
+                <div class="col-md-2 p-1 mx-1 bg-light mb-3">
+            <div class="p-1 card mb-3">
+                <a href="{% url 'product_details' product_pk=related_product.id %}">
+                    {% if related_product.is_available %}
+                        <p class="bg-info text-dark">New</p>
+                    {% endif %}
+                    {% if related_product.image %}
+                        <img src="{{ related_product.image.url }}" 
+                        alt="{{ related_product.name }}" class="rounded-1 img-fluid product-image" style="width: 100%; height:200px; object-fit: cover;">
+                    {% else %}
+                        <p class="bg-danger">No image found</p>
+                    {% endif %}
+         </a>
+       </div>
+    <div class="p-3">
+            <p class="card-body text-dark">Name: {{ related_product.name }}</p>
+            <p class="card-body text-secondary">Price: {{ related_product.price }}</p>
+
+            <form method="post" action="{% url 'add_to_cart' related_product.id %}" class="bg-secondary card p-2">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="{{ related_product.id }}">
+                <!--<input type="number" name="quantity" value="1" min="1" class="form-control mb-2" style="width: 100px;">-->
+                <button type="submit" class="btn btn-primary btn-sm">Add to cart</button>
+            </form>
+        <!--seller can edit,delete -->
+
+            {% if related_product.is_available and related_product.quantity > 0 %}
+                    <p class="text-info mb-1">
+                        <span class="badge bg-success">Available</span>
+                    </p>
+            {% else %}
+                    <p class="text-danger mb-1">
+                        <span class="badge bg-danger">Not Available</span>
+                    </p>
+            {% endif %}
+
+            {% if  related_product.is_available %}
+                  <p class="text-info">Quantity: {{ related_product.quantity }}</p>
+            {% endif %}
+
+            {% if request.user == related_product.seller.user %}
+                <div class="mt-2">
+                    <a href="{% url 'delete_seller_product' related_product.id %}" 
+                    class="btn btn-danger btn-sm">
+                    Delete
+                    </a>
+                    <a href="{% url 'edit_seller_product' related_product.id %}" 
+                    class="btn btn-warning btn-sm">
+                    Edit
+                    </a>
+                </div> 
+            {% endif %}
+
+    </div>
+     </div>  
+        {% endfor %} 
+    </div>     
+    </section>
+        
+</div>
+
+
+{% endblock %}
+
+
+
+<!-- Product views -->
+{% extends 'base.html' %}
+
+
+{% block title %}{{product.name}}{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4" >
+    <div class="row">
+        <div class="col-md-6">
+            <img src="{{product.image.url}}" alt="{{ product.name }}" class="img-fluid rounded-1" style="width: 100%; height:400px; object-fit: cover;">
+
+        </div>
+        <div class="col-md-6 card  bg-light product-details">
+            <div class="card-body pe-1">
+                <h3 class="text-center text-dark bg-primary p-2 mb-0  rounded-1">Product Details</h3>
+                <h2 class="card-title text-dark">{{ product.name }}</h2>
+                <p class="card-text text-secondary"><strong>Price:</strong> {{ product.price }}</p>
+                <p class="card-text text-secondary"><strong>Seller:</strong> {{ product.seller }}</p>
+                <p class="card-text text-secondary"><strong>Quantity:</strong> {{ product.quantity }}</p>
+                {% if product.description %} 
+                     <p class="card-text text-secondary"><strong>Description:</strong><br>
+                     {{ product.description }}</p>
+                {% endif %}
+
+                {% if request.user.is_authenticated and request.user == product.seller.user %}
+                    <div class="mt-3 p-2 text-white rounded-4 ">
+                        <a href="{% url 'delete_seller_product' product.id %}" class="btn btn-danger btn-sm">Delete</a>
+                        <a href="{% url 'edit_seller_product' product.id %}" class="btn btn-warning btn-sm">Edit</a>
+                    </div>
+                {% else %}
+                    <a href="{% url 'contact_seller_view' product.id %}" 
+                    class="btn btn-info fw-bold text-white">Contact Seller</a>
+                {% endif %}
+        </div>
+    
+           {% if product.is_available and product.quantity > 0 %}
+                <p cclass="text-info p-3"><span class="badge bg-success"><strong>Avialable</strong></p>
+                
+            <!-- add product to cart -->
+                <form method="post" action="{% url 'add_to_cart' product.id %}" class="bg-secondary card">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                    <input type="number" name="quantity" value="1" min="1" class="form-control mb-2" style="width: 100px;">
+                    <button type="submit" class="btn btn-primary">Add to cart</button>
+                </form>
+           {% else %}
+                <p class="text-danger pt-4"><span class="badge bg-danger">Not Available</span></p>
+           {% endif %}
+
+        </div>
+    
+    <!--Related product code start -->
+    <section class="container top_section-1" style="height:auto;">   
+        <h3 class="text-center text-dark bg-info p-2 mb-0  rounded-1">Related product</h3>
+    
+        <div class="row g-2 ">   
+        {% for related_product in related_products %}
+                <div class="col-md-2 p-1 mx-1 bg-light mb-3">
+            <div class="p-1 card mb-3">
+                <a href="{% url 'product_details' product_pk=related_product.id %}">
+                    {% if related_product.is_available %}
+                        <p class="bg-info text-dark">New</p>
+                    {% endif %}
+                    {% if related_product.image %}
+                        <img src="{{ related_product.image.url }}" 
+                        alt="{{ related_product.name }}" class="rounded-1 img-fluid product-image" style="width: 100%; height:200px; object-fit: cover;">
+                    {% else %}
+                        <p class="bg-danger">No image found</p>
+                    {% endif %}
+         </a>
+       </div>
+    <div class="p-3">
+            <p class="card-body text-dark">Name: {{ related_product.name }}</p>
+            <p class="card-body text-secondary">Price: {{ related_product.price }}</p>
+
+            <form method="post" action="{% url 'add_to_cart' related_product.id %}" class="bg-secondary card p-2">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="{{ related_product.id }}">
+                <!--<input type="number" name="quantity" value="1" min="1" class="form-control mb-2" style="width: 100px;">-->
+                <button type="submit" class="btn btn-primary btn-sm">Add to cart</button>
+            </form>
+        <!--seller can edit,delete -->
+
+            {% if related_product.is_available and related_product.quantity > 0 %}
+                    <p class="text-info mb-1">
+                        <span class="badge bg-success">Available</span>
+                    </p>
+            {% else %}
+                    <p class="text-danger mb-1">
+                        <span class="badge bg-danger">Not Available</span>
+                    </p>
+            {% endif %}
+
+            {% if  related_product.is_available %}
+                  <p class="text-info">Quantity: {{ related_product.quantity }}</p>
+            {% endif %}
+
+            {% if request.user == related_product.seller.user %}
+                <div class="mt-2">
+                    <a href="{% url 'delete_seller_product' related_product.id %}" 
+                    class="btn btn-danger btn-sm">
+                    Delete
+                    </a>
+                    <a href="{% url 'edit_seller_product' related_product.id %}" 
+                    class="btn btn-warning btn-sm">
+                    Edit
+                    </a>
+                </div> 
+            {% endif %}
+
+    </div>
+     </div>  
+        {% endfor %} 
+    </div>     
+    </section>
+        
+</div>
+
+
+{% endblock %}
+
+<!-- Product list -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Product Page{% endblock title %}
+
+{% block content %}
+
+
+   <h2 class="text-center  text-dark py-3 my-3 text-uppercase">Product Page</h2>
+   <section class="container top_section-1" style="height:auto;">
+    <h3 class="text-center text-dark bg-primary p-2 mb-0  rounded-1">Newest product</h3>
+
+        <div class="row g-2 ">   
+            {% for product in product %}
+                <div class="col-md-2 p-1 mx-1 bg-light">
+                    <a href="{% url 'product_details' product.id %}">
+                        <div class="p-1 card">
+                            {% if product.is_available %}
+                                <p class="bg-info text-dark">New</p>
+                            {% endif %}
+                            
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" 
+                                alt="product-image" class="rounded-1 img-fluid product-image" style="width: 80%; height:150px; object-fit: cover;">
+                            {% else %}
+                                <p class="bg-danger">No image found</p>
+                            {% endif %}
+    
+                        </div>
+                        <div class="p-1">
+                            <p class="card-body text-dark">Name: {{ product.name }}</p>
+                            <p class="card-body text-secondary">Price: {{ product.price }}</p>
+                        </div>
+                    </a>
+                    <p><a href="{% url 'product_list'  %}">View more</a></p>
+                </div>
+            {% endfor %} 
+
+        </div>     
+    </section>
+    <section class="container top_section-2" style="height:auto;">
+    <h3 class="text-center text-dark bg-primary p-2 mb-0  rounded-1">Categories</h3>
+
+    <div class="row g-1">
+        {% for category in product_categories  %}
+        <div class="col-md-2 p-1 mx-1 bg-light">
+            <a href="#" class="text-decoration-none">
+                <div class="p-1">
+                    <p class="text-dark">{{ category.name }}</p>
+                    <p class="text-secondary">{{ category.products.count }}:Items</p>
+                    
+                </div>
+            </a>
+        </div>
+
+        {% endfor %}
+    </div>
+    </section>  
+
+
+
+    
+    
+{% endblock %}
+
+<!-- Cart list view -Cart view -->
+
+@login_required
+# cart list view to display the cart items of the customer
+def cart_list_view(request):
+    # get the cart item by the current user or customer signed  in
+    cart = Cart.objects.filter(customer=request.user.customer).first()    
+    if not cart:
+        return render(request, 'cart/cart_list_view.html', {
+            'cart': None,
+            'cart_items': [],
+            'total_price': 0,
+            'cart_count': 0,   # 🔹 show 0 if empty
+        })
+        
+    cart_items = CartItem.objects.filter(cart=cart).select_related('product')
+     # Use annotation in the DB instead of Python loop for better performance
+    total_amount = cart_items.aggregate(total=Sum(F('quantity') * F('product__price')))['total'] or 0
+    cart_count = cart_items.aggregate(
+        total=Sum('quantity')
+    )['total'] or 0   # 🔹 number of items (sums quantity, not just rows)
+
+    context = {
+        'cart': cart,
+        'cart_items': cart_items,
+        'total_amount': total_amount,
+        'cart_count': cart_count,
+    }
+    
+    return render(request, 'cart/cart_list_view.html', context)
+
+# adding the cart items to the cart view list
+
+
+<!-- Cart_list_view - Template -->
+{% extends "base.html" %}
+{% load static %}
+{% load cart_extras %}  
+
+{% block title %}My Shopping Cart{% endblock title %}
+
+
+{% block content %}
+
+<div class="container py-4">
+    <h2 class="mb-4">My Shopping Cart</h2>
+
+    {% for item in cart_items %}
+    {% if not item.product %}
+        <p class="w3-text-red">Missing product for cart item ID {{ item.id }}</p>
+    {% endif %}
+    {% endfor %}
+
+    {% if not cart_items %}
+        <p class="w3-text-red">Your cart is empty.</p>
+    {% endif %}
+    {% if not total_amount %}
+        <p class="w3-text-red">Total amount is not available.</p>
+    {% endif %}
+    {% if not user.is_authenticated %}
+        <p class="w3-text-red">Please log in to view your cart.</p>
+    {% endif %}
+    {% if user.is_authenticated %}
+        <p class="w3-text-blue">Welcome, {{user.customer.name}}!</p>
+    {% else %}
+        <p class="w3-text-red">Please log in to view your cart.</p>
+    {% endif %}
+    {% if user.is_authenticated and user.customer.role.is_seller %}
+        <p class="w3-text-green">You are a verified seller.</p>
+    {% endif %}
+    {% if user.is_authenticated and user.customer.role.is_seller and not cart_items %}
+        <p class="w3-text-red">Your cart is empty. Please add products to your cart.</p>
+    {% endif %}
+    {% if user.is_authenticated and user.customer.role.is_seller and cart_items %}
+        <p class="w3-text-green">You have items in your cart.</p>
+    {% endif %}
+
+    {% if cart_items %}
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Product</th>
+                        <th>Image</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td><img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" style="width: 60px;"></td>
+                            <td>₦{{ item.product.price }}</td>
+                            <a href="{url  ' cart_list_view' }"></a>
+                            <td>
+                                <form method="post" action="{% url 'update_cat_item_quantity' item.id %}" class="d-flex align-items-center">
+                                    {% csrf_token %}
+                                    <input type="number" name="quantity" value="{{ item.quantity }}" class="form-control form-control-sm me-2" style="width: 80px;" min="1">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                                </form>
+                            </td>
+                            <td>₦{{ item.quantity|multiply:item.product.price }}</td>
+                            <td>
+                                <form method="post" action="{% url 'remove_cat_item' item.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="text-end mt-3">
+            <h5>Total: ₦{{ total_amount }}</h5>
+            <a href="{%  url 'checkout' %}" class="btn btn-success mt-2">Proceed to Checkout</a>
+        </div> 
+    {% else %}
+        <div class="alert alert-info">
+            Your cart is empty. <a href="{% url 'product_list' %}">Continue shopping</a>.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+
+
+
+<!--  <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="allCategoriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            All Categories
+                        </a>
+
+                    <ul class="dropdown-menu" aria-labelledby="allCategoriesDropdown">
+                        {% for cat_ategory in all_categories %}
+                        <li class="dropdown-submenu">
+                        <a class="dropdown-item dropdown-toggle" href="{% url 'category_detail' cat_ategory.product_pk %}">
+                          {{ cat_ategory.name }}
+                        </a>
+
+                {% if cat_ategory.subcategories.all %}
+                    <ul class="dropdown-menu">
+                        {% for sub_categories in cat_ategory.subcategories.all %}
+                        <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle" href="{% url 'category_detail' sub_categories.product_pk %}">
+                                {{ sub_categories.name }}
+                            </a>
+
+                            <!-- Sub-subcategories -->
+                            {% if sub_categories.subcategories.all %}
+                                 <ul class="dropdown-menu">
+                                    {% for sub_of_sub in sub_categories.subcategories.all %}
+                                    <li class="dropdown-submenu">
+                                        <a class="dropdown-item dropdown-toggle" href="{% url 'category_detail' sub_of_sub.product_pk %}">
+                                            {{ sub_of_sub.name }}
+                                        </a>
+
+                                        <!-- Products under sub_of_sub -->
+                                         {% if sub_of_sub.products.all %}
+                                            <ul class="dropdown-menu">
+                                            {% for product in sub_of_sub.products.all|slice:":5" %}
+                                                <li>
+                                                    <a class="dropdown-item" href="{% url 'product_details' product.product_pk  %}">
+                                                      {{ product.name }}
+                                                    </a>
+                                                </li> 
+                                                 {% endfor %}
+                                                <li>
+                                                   <a class="dropdown-item text-primary fw-bold" href="{% url 'category_detail' sub_of_sub.product_pk %}">
+                                                    See all products →
+                                                   </a>
+                                                </li>
+                                            </ul>
+                                        {% endif %}
+                                    </li>
+                                     {% endfor %}
+                                </ul>
+                            {% endif %}
+
+                            <!-- Products directly under sub_categories -->
+                             {% if sub_categories.products.all %}
+                                <ul class="dropdown-menu">
+                                    {% for product in sub_categories.products.all|slice:":5" %}
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'product_details' product.product_pk %}">
+                                            {{ product.name }}
+                                        </a>
+                                    </li>
+                                     {% endfor %}
+                                    <li>
+                                        <a class="dropdown-item text-primary fw-bold" href="{% url 'category_detail' sub_categories.product_pk %}">
+                                            See all products →
+                                        </a>
+                                    </li>
+                                 </ul>
+                             {% endif %}
+
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <!-- Products directly under top-level category -->
+                {% if cat_ategory.products.all %}
+                    <ul class="dropdown-menu">
+                        {% for product in cat_ategory.products.all|slice:":5" %}
+                        <li>
+                            <a class="dropdown-item" href="{% url 'product_details' product.product_pk  %}">
+                                {{ product.name }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                        <li>
+                            <a class="dropdown-item text-primary fw-bold" href="{% url 'category_detail' cat_ategory.product_pk %}">
+                                See all products →
+                            </a>
+                        </li>
+                     </ul>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</li>
+ -->
+
+ <li class="nav-item"><a class="nav-link"  href="{% url 'become_seller' %}">
+    Become a Seller</a>
+</li>
+
+
+<!-- Product Category - Model -->
+
+class ProductCategory(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    description = models.TextField(blank=True, null=True)
+    parent = models.ForeignKey("self", on_delete=models.CASCADE, related_name="subcategories", blank=True, null=True)
+    date_added = models.DateTimeField(auto_now_add=True)
+    date_updated = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = 'category'
+        ordering = ['-date_added']
+        verbose_name_plural = 'Categories'
+
+    def __str__(self):
+        return self.name
+
+    @staticmethod
+    def get_default_category():
+        return ProductCategory.objects.get_or_create(name='Uncategorized')[0].id
+    
+    #  Recursively fetch all descendants or children
+    def get_all_descendants(self):
+        descendants = []
+        for child in self.subcategories.all():
+            descendants.append(child)
+            descendants.extend(child.get_all_descendants())  # recursion
+        return descendants
+
+    def get_absolute_url(self):
+        return reverse("category_detail", kwargs={"product_pk": self.id})
+    
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = generate_unique_slug(ProductCategory, self.name, self.pk)
+        super().save(*args, **kwargs)
+
+    
+    def get_category_path(self):
+        """
+        Returns the full category path as a list of slugs, 
+        from root to this category.
+        Example: ['electronics', 'computers', 'laptops']
+        """
+        path = [self.slug]
+        parent = self.parent
+        while parent:
+            path.insert(0, parent.slug)
+            parent = parent.parent
+        return path
+    
+    def get_absolute_url(self):
+        category_path = "/".join(self.get_category_path())
+        return reverse("product_list_by_category", kwargs={"category_path": category_path})
+
+        <!--Product category and product model  -->
+
+        class ProductCategory(models.Model):
+    name = models.CharField(max_length=100)
+    description = models.TextField(blank=True, null=True)
+    parent = models.ForeignKey(
+        "self",
+        on_delete=models.CASCADE,
+        related_name="subcategories",
+        blank=True,
+        null=True
+    )
+    date_added = models.DateTimeField(auto_now_add=True)
+    date_updated = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = ('name', 'parent')
+        db_table = 'category'
+        ordering = ['-date_added']
+        verbose_name_plural = 'Categories'
+
+    def __str__(self):
+        return self.name
+
+    @staticmethod
+    def get_default_category():
+        # Returns the ID of the "Uncategorized" category or creates it
+        return ProductCategory.objects.get_or_create(name='Uncategorized')[0].id
+
+    # Recursively fetch all descendants or children
+    def get_all_descendants(self):
+        descendants = []
+        for child in self.subcategories.all():
+            descendants.append(child)
+            descendants.extend(child.get_all_descendants())  # recursion
+        return descendants
+
+   
+
+    def get_category_path(self):
+        """
+        Returns the full category path as a list of IDs, 
+        from root to this category.
+        Example: [1, 3, 5]
+        """
+        path = [self.id]
+        parent = self.parent
+        while parent:
+            path.insert(0, parent.id)
+            parent = parent.parent
+        return path
+
+# Product Model
+class Product(models.Model):
+    name = models.CharField(max_length=100)
+    category = models.ForeignKey(
+        ProductCategory,
+        related_name="products",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+    seller = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name='products')
+    created_date = models.DateTimeField(auto_now_add=True)
+    description = models.TextField(max_length=250, default='', blank=True, null=True)
+    features = models.TextField(blank=True, null=True)
+    price = models.DecimalField(default=0.00, decimal_places=2, max_digits=10)
+    quantity = models.PositiveIntegerField(default=0)
+    image = models.ImageField(upload_to='product_images/')
+    is_sold = models.BooleanField(default=False)
+    is_available = models.BooleanField(default=True)
+    date_update = models.DateTimeField(auto_now=True, null=True, blank=True)
+
+    thumbnail = ImageSpecField(
+        source='image',
+        processors=[ResizeToFill(250, 250)],
+        format='JPEG',
+        options={'quality': 85}
+    )
+
+    def save(self, *args, **kwargs):
+        # Auto categorize if category not set or fallback to default
+        if not self.category:
+            cat_name = get_product_category(self.name, self.description or "")
+
+            if not cat_name or cat_name.lower() == "uncategorized":
+                category, created = ProductCategory.objects.get_or_create(name="Uncategorized", parent=None)
+            else:
+                category, created = ProductCategory.objects.get_or_create(name=cat_name, parent=None)
+
+            self.category = category
+
+        # Auto-generate description if not provided
+        if not self.description:
+            features_list = self.features.split(",") if self.features else []
+            self.description = generate_product_description(self.name, self.category, features_list)
+
+        super().save(*args, **kwargs)
+
+        # Resize image if too large
+        if self.image:
+            img = Image.open(self.image.path)
+            if img.height > 300 or img.width > 300:
+                img.thumbnail((200, 200))
+                img.save(self.image.path)
+
+    def __str__(self):
+        return self.name
+
+    def get_absolute_url(self):
+        """
+        Builds product URL using category IDs and product ID.
+        Example: /product/c/1/5/12/p/101/
+        """
+        if self.category:
+            category_path = "/".join(str(i) for i in self.category.get_category_path())
+        else:
+            category_path = "0"  # Uncategorized
+
+        return reverse("product_details", kwargs={
+            "category_path": category_path,
+            "product_pk": self.id,  # use product ID instead of slug
+        })
+
+    class Meta:
+        db_table = 'product'
+        ordering = ['-name']
+        verbose_name_plural = 'Products'
+        verbose_name = 'Product'
+
+        <!-- Product Model -->
+        # # Description: This file contains the models for the application.
+        # from django.db import models 
+        # from PIL import Image  # type: ignore # Python Imaging Library for image processing
+        # from django.utils.text import slugify
+        # from jmjapp.models  import Customer
+        # from imagekit.models import ImageSpecField  # type: ignore # Image processing library for Django
+        # from imagekit.processors import ResizeToFill  # type: ignore # Image processing library for Django
+        # from django.urls import reverse
+        
+        
+        
+        
+        
+        
+        # # complated good and verified 
+        # # category of each product
+        # class ProductCategory(models.Model):
+        #     name = models.CharField(max_length=100, unique=True)
+        #     description = models.TextField(blank=True, null=True)
+        #     # self-referential foreign key for subcategories start here
+        #     parent = models.ForeignKey("self",on_delete=models.CASCADE,related_name="subcategories",blank=True,null=True) 
+        #     # self-referential foreign key for subcategories end here
+        #     date_added = models.DateTimeField(auto_now_add=True)
+        #     date_updated = models.DateTimeField(auto_now=True)
+        
+        #     class Meta:
+        #         db_table = 'category'
+        #         ordering = ['-date_added']
+        #         verbose_name_plural = 'Categories'
+        
+        #     def _str_(self):
+        #         return self.name
+        
+        #     def save(self, *args, **kwargs):
+        #         if not self:id
+        #         super().save(*args, **kwargs)
+            
+        #     # this method is used to get the default category for a product
+        #     @staticmethod
+        #     def get_default_category():
+        #         return ProductCategory.objects.get_or_create(name='Uncategorized')[0].id
+        #     # this method get absolute url for category
+        #     def get_absolute_url(self):
+        #         return reverse("category_detail", kwargs={"id": self.id})
+        
+        # class Product(models.Model):
+        #     name = models.CharField(max_length=100)
+        #     category = models.ForeignKey(
+        #         ProductCategory, related_name='products',
+        #         on_delete=models.SET_NULL, null=True, blank=True,
+        #         default=ProductCategory.get_default_category
+        #     )
+        #     seller = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name='products')
+        #     created_date = models.DateTimeField(auto_now_add=True)
+        #     description = models.TextField(max_length=250, default='', blank=True, null=True)   
+        #     price = models.DecimalField(default=0.00, decimal_places=2, max_digits=10)    
+        #     quantity = models.PositiveIntegerField(default=0)
+        #     image = models.ImageField(upload_to='product_images/')
+        #     is_sold = models.BooleanField(default=False)
+        #     is_available = models.BooleanField(default=True)
+        #     date_update = models.DateTimeField(auto_now=True, null=True, blank=True)
+        
+        #     thumbnail = ImageSpecField(
+        #         source='image',
+        #         processors=[ResizeToFill(250, 250)],
+        #         format='JPEG',
+        #         options={'quality': 85}
+        #     )
+        
+        #     def save(self, *args, **kwargs):
+        #               # Call the parent save first (so image exists on disk)
+        #         super().save(*args, **kwargs)
+        
+        #         # --- Resize image ---
+        #         if self.image:
+        #             img = Image.open(self.image.path)
+        #             if img.height > 300 or img.width > 300:
+        #                 output_size = (200, 200)
+        #                 img.thumbnail(output_size)
+        #                 img.save(self.image.path)
+        
+        #     def _str_(self):
+        #         return self.name
+        
+        #     def get_absolute_url(self):
+        #         return reverse("category_detail", kwargs={"id": self.id})
+        
+        #     class Meta:
+        #         db_table = 'product'
+        #         ordering = ['-name']
+        #         verbose_name_plural = 'products'
+        #         verbose_name = 'Product'
+        
+        
+        # # product inventory to know which product is availabel  
+        # class Inventory(models.Model):
+        #     product = models.ForeignKey(Product, related_name='inventory', on_delete=models.CASCADE) # product relationship with Inventory
+        #     quantity = models.PositiveIntegerField(default=0)
+        #     added_date = models.DateTimeField(auto_now_add=True)
+        #     updated_date = models.DateTimeField(auto_now=True)
+        #     deleted_date = models.DateTimeField(null=True, blank=True)
+        #     status = models.CharField(max_length=100, choices=[
+        #         ('in_stock', 'In Stock'),
+        #         ('out_of_stock', 'Out of Stock'),
+        #         ('discontinued', 'Discontinued')
+        #     ], default='in_stock')
+            
+        #     class Meta:
+        #         db_table = 'inventory'
+        #         ordering = ['-added_date']
+        #         verbose_name_plural = 'inventories'
+        #         verbose_name = 'Inventory'
+                
+        #     def _str_(self):
+        #         return f'Inventory for {self.product.name}'
+            
+            
+            
+        # # adding discount to some product model
+        # # adding discount to some product for promo
+        # class Discount(models.Model):
+        #     name = models.CharField(max_length=100)
+        #     description = models.TextField(blank=True, null=True)
+        #     discount_percentage = models.DecimalField(max_digits=5, decimal_places=2)
+        #     active = models.BooleanField(default=True)
+        #     product = models.ManyToManyField(Product, related_name='discounts') 
+        #     start_date = models.DateTimeField()
+        #     end_date = models.DateTimeField()
+            
+        #     def _str_(self):
+        #         return self.name
+            
+        #     class Meta:
+        #         db_table = 'discount'
+        #         ordering = ['-start_date']
+        #         verbose_name_plural = 'discounts'
+        #         verbose_name = 'Discount'
+        
+        from django.db import models
+        from PIL import Image
+        from jmjapp.models import Customer
+        from imagekit.models import ImageSpecField
+        from imagekit.processors import ResizeToFill
+        from django.urls import reverse
+        from .utils import generate_product_description
+        
+        
+        # Product Category
+        class ProductCategory(models.Model):
+            name = models.CharField(max_length=100)
+            slug = models.SlugField(max_length=120, blank=True)
+            description = models.TextField(blank=True, null=True)
+            parent = models.ForeignKey(
+                "self",
+                on_delete=models.CASCADE,
+                related_name="subcategories",
+                blank=True,
+                null=True
+            )
+            date_added = models.DateTimeField(auto_now_add=True)
+            date_updated = models.DateTimeField(auto_now=True)
+        
+            class Meta:
+                unique_together = ('name', 'parent')
+                db_table = 'category'
+                ordering = ['-date_added']
+                verbose_name_plural = 'Categories'
+        
+            def __str__(self):
+                return self.name
+        
+            # Auto-slugify
+            def save(self, *args, **kwargs):
+                if not self.slug:
+                    self.slug = slugify(self.name)
+                super().save(*args, **kwargs)
+        
+            @staticmethod
+            def get_default_category():
+                """Returns the ID of the 'Uncategorized' category or creates it."""
+                return ProductCategory.objects.get_or_create(name='Uncategorized')[0].id
+        
+            # Recursive children fetch
+            def get_all_descendants(self):
+                descendants = []
+                for child in self.subcategories.all():
+                    descendants.append(child)
+                    descendants.extend(child.get_all_descendants())
+                return descendants
+        
+            # Get list of category IDs (for internal reference)
+            def get_category_path_ids(self):
+                """
+                Returns full path as a list of IDs.
+                Example: [1, 3, 5]
+                """
+                path = [self.id]
+                parent = self.parent
+                while parent:
+                    path.insert(0, parent.id)
+                    parent = parent.parent
+                return path
+        
+            # Get list of category slugs (for SEO URLs)
+            def get_category_path_slugs(self):
+                """
+                Returns the full category path as a slug string.
+                Example: 'phones-tablets/phones/smartphones'
+                """
+                parts = []
+                category = self
+                while category:
+                    parts.insert(0, category.slug)
+                    category = category.parent
+                return "/".join(parts)
+        
+        
+        # -----------------------------
+        # PRODUCT MODEL
+        # -----------------------------
+        class Product(models.Model):
+            name = models.CharField(max_length=100)
+            category = models.ForeignKey(
+                ProductCategory,
+                related_name="products",
+                on_delete=models.SET_NULL,
+                null=True,
+                blank=True
+            )
+            seller = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name='products')
+            created_date = models.DateTimeField(auto_now_add=True)
+            description = models.TextField(max_length=250, default='', blank=True, null=True)
+            features = models.TextField(blank=True, null=True)
+            price = models.DecimalField(default=0.00, decimal_places=2, max_digits=10)
+            quantity = models.PositiveIntegerField(default=0)
+            image = models.ImageField(upload_to='product_images/')
+            is_sold = models.BooleanField(default=False)
+            is_available = models.BooleanField(default=True)
+            date_update = models.DateTimeField(auto_now=True, null=True, blank=True)
+        
+            thumbnail = ImageSpecField(
+                source='image',
+                processors=[ResizeToFill(250, 250)],
+                format='JPEG',
+                options={'quality': 85}
+            )
+        
+            def save(self, *args, **kwargs):
+                # Auto categorize if category not set or fallback to default
+                if not self.category:
+                    cat_name = get_product_category(self.name, self.description or "")
+                    if not cat_name or cat_name.lower() == "uncategorized":
+                        category, _ = ProductCategory.objects.get_or_create(name="Uncategorized", parent=None)
+                    else:
+                        category, _ = ProductCategory.objects.get_or_create(name=cat_name, parent=None)
+                    self.category = category
+        
+                # Auto-generate description if not provided
+                if not self.description:
+                    features_list = self.features.split(",") if self.features else []
+                    self.description = generate_product_description(self.name, self.category, features_list)
+        
+                super().save(*args, **kwargs)
+        
+                # Resize image if too large
+                if self.image:
+                    img = Image.open(self.image.path)
+                    if img.height > 300 or img.width > 300:
+                        img.thumbnail((200, 200))
+                        img.save(self.image.path)
+        
+            def __str__(self):
+                return self.name
+        
+            def get_absolute_url(self):
+                """
+                Builds SEO-friendly product URL using category slugs + product ID.
+                Example:
+                /product/p/phones-tablets/phones/smartphones/iphone-15/42/
+                """
+                if self.category:
+                    category_path = self.category.get_category_path_slugs()
+                else:
+                    category_path = "uncategorized"
+        
+                return reverse("product_details", kwargs={
+                    "category_path": category_path,
+                    "product_pk": self.id,
+                })
+        
+            class Meta:
+                db_table = 'product'
+                ordering = ['-name']
+                verbose_name_plural = 'Products'
+                verbose_name = 'Product'
+        
+        # Inventory
+        class Inventory(models.Model):
+            product = models.ForeignKey(Product, related_name='inventory', on_delete=models.CASCADE)
+            quantity = models.PositiveIntegerField(default=0)
+            added_date = models.DateTimeField(auto_now_add=True)
+            updated_date = models.DateTimeField(auto_now=True)
+            deleted_date = models.DateTimeField(null=True, blank=True)
+            status = models.CharField(max_length=100, choices=[
+                ('in_stock', 'In Stock'),
+                ('out_of_stock', 'Out of Stock'),
+                ('discontinued', 'Discontinued')
+            ], default='in_stock')
+        
+            class Meta:
+                db_table = 'inventory'
+                ordering = ['-added_date']
+                verbose_name_plural = 'inventories'
+                verbose_name = 'Inventory'
+        
+            def __str__(self):
+                return f'Inventory for {self.product.name}'
+        
+        
+        # Discount
+        class Discount(models.Model):
+            name = models.CharField(max_length=100)
+            description = models.TextField(blank=True, null=True)
+            discount_percentage = models.DecimalField(max_digits=5, decimal_places=2)
+            active = models.BooleanField(default=True)
+            product = models.ManyToManyField(Product, related_name='discounts')
+            start_date = models.DateTimeField()
+            end_date = models.DateTimeField()
+        
+            def __str__(self):
+                return self.name
+        
+            class Meta:
+                db_table = 'discount'
+                ordering = ['-start_date']
+                verbose_name_plural = 'discounts'
+                verbose_name = 'Discount'
+        
+                <!--  -->
+
+                <div class="col-md-4 col-lg-5">
+                    <h4>JMOJ</h4>
+                    <p class="small">Subscribe to our newsletter to get updates on our latest offers!</p>
+                    <form class="row p-2 m-auto" action="#" method="post">
+                    {% csrf_token %}
+    
+                    <div class=" container mx-auto my-md-0 my-sm-0 p-0 p-sm-0 p-md-0">
+                        <div class="btn-group" role="group" aria-label="Basic checkbox toggle button group">
+                            <div class="col-md-8">
+                                <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address" aria-describedby="basic-addon1">
+                            </div>
+                        <div class="col-md-4 d-block d-md-inline  w-md-auto">
+                            <button type="submit" class="btn btn-warning">Subscribe</button></div>
+                        </div> 
+                    </div>
+    
+                    </form>
+                </div>
+
+                <!-- Home -->
+                <section class="container-fluid my-1">
+                    <h3 class="text-center text-dark bg-primary p-2 mb-3 rounded-1">
+                        Newest Products
+                    </h3>
+                
+                    <div class="d-flex align-items-center">
+                        <!-- Left Button -->
+                        <button id="prevBtn" class="btn btn-outline-primary me-2">&lt;</button>
+                
+                        <!-- Carousel Content -->
+                        <div class="carousel-container d-flex flex-nowrap" id="productCarousel">
+                        {% for product in products %}
+                            <div class="product card shadow-sm rounded-2">
+                            <a href="{{product.get_absolute_url}}" class="text-decoration-none text-dark"><!--add product details urls here -->
+                                {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="card-img-top rounded-top">
+                                {% else %}
+                                <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height:180px;">
+                                    No Image
+                                </div>
+                                {% endif %}
+                
+                                <div class="card-body p-2">
+                                <h6 class="card-title mb-1">{{ product.name }}</h6>
+                                <p class="card-text text-success fw-bold mb-0">₦{{ product.price }}</p>
+                                {% if product.is_available %}
+                                    <span class="badge bg-info text-dark mt-1">New</span>
+                                {% endif %}
+                                </div>
+                            </a>
+                            </div>
+                        {% endfor %}
+                        </div>
+                
+                        <!-- Right Button -->
+                        <button id="nextBtn" class="btn btn-outline-primary ms-2">&gt;</button>
+                    </div>
+                    </section>
+                
+                    <!-- Section two start here  shop by ctegories-->
+                
+                    <section class="container-fluid my-1">
+                        <h3 class="text-center show-by-category text-dark bg-primary p-2 mb-3 rounded-1">
+                            <a   class="text-decoration-none" href="{% url 'store_list2' %}">Categories</a>
+                            <span class="float-end clear fs-6"><a   class="text-decoration-none" href="{% url 'store_list2' %}">See All ></a></span>
+                        </h3>
+                
+                    <div class="d-flex align-items-center">
+                        <!-- Left Button -->
+                        <button id="prevBtn" class="btn btn-outline-primary me-2">&lt;</button>
+                
+                        <!-- Carousel Content -->
+                        <div class="carousel-container d-flex flex-nowrap" id="productCarousel">
+                        {% for product in products %}
+                            <div class="product card shadow-sm rounded-2">
+                            <a href="{{product.get_absolute_url}}" class="text-decoration-none text-dark"><!--add product details urls here -->
+                                {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="card-img-top rounded-top">
+                                {% else %}
+                                <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height:180px;">
+                                    No Image
+                                </div>
+                                {% endif %}
+                
+                                <div class="card-body p-2">
+                                <h6 class="card-title mb-1">{{ product.name }}</h6>
+                                <p class="card-text text-success fw-bold mb-0">₦{{ product.price }}</p>
+                                {% if product.is_available %}
+                                    <span class="badge bg-info text-dark mt-1">New</span>
+                                {% endif %}
+                                </div>
+                            </a>
+                            </div>
+                        {% endfor %}
+                        </div>
+                
+                        <!-- Right Button -->
+                        <button id="nextBtn" class="btn btn-outline-primary ms-2">&gt;</button>
+                    </div>
+                    </section>
+                
+                    <!--section two end -->
+                    
+                
+                    <script>
+                        const container = document.getElementById("productCarousel");
+                        const nextBtn = document.getElementById("nextBtn");
+                        const prevBtn = document.getElementById("prevBtn");
+                
+                        function getItemWidth() {
+                            const product = container.querySelector(".product");
+                            return product ? product.offsetWidth + 16 : 220; // item width + gap
+                        }
+                
+                        function updateButtons() {
+                            const maxScrollLeft = container.scrollWidth - container.clientWidth;
+                            prevBtn.disabled = container.scrollLeft <= 0;
+                            nextBtn.disabled = container.scrollLeft >= maxScrollLeft - 1;
+                        }
+                
+                        nextBtn.addEventListener("click", () => {
+                            container.scrollBy({ left: getItemWidth(), behavior: "smooth" });
+                        });
+                
+                        prevBtn.addEventListener("click", () => {
+                            container.scrollBy({ left: -getItemWidth(), behavior: "smooth" });
+                        });
+                
+                        container.addEventListener("scroll", updateButtons);
+                        window.addEventListener("resize", updateButtons);
+                        window.addEventListener("load", updateButtons);
+                    </script>
+                
+
+                    <!-- complete base -->
+                    <!DOCTYPE html>
+                    <html lang="en">
+                    <head>
+                        <meta charset="UTF-8">
+                        <title>{% block title %}Help Center{% endblock %}</title>
+                        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+                        <style>
+                            div.visit-link a:link{
+                                color: red;
+                            }
+                    
+                            div.visit-link a:visited{
+                                color:green;
+                            }
+                    
+                            div.visit-link a:hover{
+                                color:blue;
+                            }
+                    
+                             div.visit-link a:active{
+                             color:blue;
+                          }
+                            h2{
+                             color:blue !important;
+                          }
+                    
+                    </style>
+                    </head>
+                    
+                    <body class="bg-light">
+                    
+                        TOP HEADER
+                        <div class="bg-dark text-white p-3">
+                            <div class="container">
+                                <h3 class="m-0">Customer Help Center</h3>
+                            </div>
+                        </div>
+                    
+                      NAVIGATION
+                        <nav class="bg-white shadow-sm">
+                            <div class="container py-2 d-flex gap-4 visit-link">
+                                <a href="{% url 'home' %}" class="text-decoration-none text-black">Home</a>
+                                <a href="{% url 'help_index' %}" class="text-decoration-none">Help Center</a>
+                                <a href="{% url 'contact' %}" class="text-decoration-none">Contact Us</a>
+                                <a href="{% url 'terms_condition' %}" class="text-decoration-none">Terms</a>
+                                <a href="{% url 'privacy' %}" class="text-decoration-none">Privacy Policy</a>
+                                <a href="{% url 'shipping' %}" class="text-decoration-none">Shipping Info</a>
+                                <a href="{% url 'refund' %}" class="text-decoration-none">Refunds</a>
+                            </div>
+                        </nav>
+                    
+                        <div class="container my-4">
+                            {% block content %}{% endblock %}
+                        </div>
+                    
+                    </body>
+                    </html>

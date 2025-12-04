@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}All Categories{% endblock %}
+
+{% block content %}
+<!-- This will show all categories (main + subcategories). -->
+<div class="container mt-4">
+    <h2 class="text-center text-dark bg-primary p-2 rounded-1">All Categories</h2>
+
+    <div class="row mt-3">
+        {% for category in categories %}
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">
+                            <a href="{{ category.get_absolute_url }}" class="text-decoration-none text-dark">
+                                {{ category.name }}
+                            </a>
+                        </h5>
+                        {% if category.description %}
+                            <p class="card-text text-muted">{{ category.description|truncatechars:60 }}</p>
+                        {% endif %}
+                        {% if category.subcategories.exists %}
+                            <ul class="list-unstyled small">
+                                {% for sub in category.subcategories.all %}
+                                    <li>
+                                        <a href="{{ sub.get_absolute_url }}" class="text-primary">
+                                            {{ sub.name }}
+                                        </a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-center text-danger">No categories available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

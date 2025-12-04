@@ -1,0 +1,48 @@
+{% extends 'auth_base.html' %}
+{% load static %}
+
+{%  block content %}
+
+<div class="container bg-light  pb-2 mt-4">
+   <h2 class="text-center text-danger fw-bold">Delete Product Confirmation</h2>
+    <div class="row">
+    <!-- Left Column -->
+    <div class="col-md-6">
+        <div class="card">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="card-img-top">
+            <div class="card-body">
+                <h3 class="card-text text-muted">
+                    Are you sure you want to delete the product: 
+                    <strong>"{{ product.name }}"?</strong>
+                </h3>
+                <form method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                    <a href="{% url 'user_customer_dashboard' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Product Details</h5>
+                <p class="card-text"><strong>Price:</strong> {{ product.price }}</p>
+                <p class="card-text"><strong>Quantity:</strong> {{ product.quantity }}</p>
+                <p class="card-text"><strong>Seller:</strong> {{ product.seller }}</p>
+                {% if product.description %}
+                    <p class="card-text"><strong>Description:</strong><br>{{ product.description }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+</div>
+
+
+{% endblock %}

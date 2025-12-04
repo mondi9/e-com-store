@@ -1,0 +1,10 @@
+{% if customer.verification %}
+    <span class="badge bg-success">Verified</span>
+{% else %}
+    <span class="badge bg-secondary">Unverified</span>
+{% endif %}
+{% if customer.verification %}
+    <p class="text-success">Your account is verified.</p>
+{% else %}
+    <p class="text-danger">Your account is not verified.</p>
+{% endif %}

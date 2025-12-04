@@ -1,0 +1,47 @@
+2 {% extends "base_help.html" %}
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+
+
+<div class="fade-in">
+   <h2><i class="bi bi-telephone-inbound"></i>Contact Us</h2>
+   <p class="text-muted">We're available 24/7</p>
+   <div class="card p-3 mb-3">
+      <p><strong>Phone:</strong>‪+234 8097377076‬</p>
+   </div>
+    
+    <div class="card p-3 mb-3">
+      <p><strong>Email:</strong>wilsonema07@gmail.com</p>
+   </div>
+   
+   <div class="card p-3 mb-3">
+      <p><strong>Address:</strong>Lagos, Nigeria</p>
+   </div>
+</div>
+
+
+<p class="text-muted mb-4">Send us your questions or concerns and we'll get back to you as soon as possible.</p>
+
+<div class="card shadow-sm p-4">
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" name="name" id="name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" name="email" id="email" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea name="message" id="message" rows="5" class="form-control" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-warning w-100 fw-bold">Send Message</button>
+    </form>
+</div>
+
+
+
+{% endblock %}

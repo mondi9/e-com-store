@@ -1,0 +1,68 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JMOJ</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'my_css/w3.css' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'my_css/login.css' %}">
+    <script src="{% static 'fontawesomefree/js/all.min.js' %}"></script>
+    <link href="{% static 'fontawesomefree/css/all.min.css' %}" rel="stylesheet" type="text/css">
+    
+</head>
+<body>
+
+
+{% block content %}
+ <h3 class="e-trade-bata-logo m-auto mt-4">logo</h3>
+<p  class="text-center justify-content-center align-item-center px-3 mt-4 fs-4"><strong>JMOJ</strong></p>
+<p class="text-center px-3">Type your username or password to log-in or create a JMOJ account.</p>
+
+<div class="m-auto mt-4 p-4 bg-light w3-mobile w-50 w-md-25 rounded-4 shadow">
+    <h2 class="text-center text-info">Login</h2>
+    <form class="mx-5"  method="POST" action="{% url 'login' %}" >
+    {% csrf_token %}
+
+      <div class="mb-4">
+         <label class="d-inline-block mb-2">Username:</label><br>
+           {{form.username}}
+      </div>
+      
+      <div class="mb-4">
+         <label class="d-inline-block mb-2">Password:</label><br>
+           {{form.password}}
+      </div>
+     
+      {% if form.errors or form.non_field_errors%}
+         <div class="mb-3 p-3 bg-warning rounded-3">
+             {% for field in form %}
+                {{field.errors}}
+             {% endfor %}
+             {{form.non_field_errors}}
+         </div>
+      {% endif %}
+    <button class=" btn my-button text-white p-2 mb-2 btn-lg w-100 shadow">Login | If not a user <a href="{% url 'signup' %}"  class="text-danger">Signup</a></button> 
+    <p class="text-center" >By continuing you agree to JMOJ<br> <a href="#" class="text-warning">Terms and Conditions</a></p>
+    <div class="text-center mb-3">
+        <button class="btn  text-dark p-2 mb-2 btn-lg w-100 "><a href="{% url 'password_reset'  %}" class=" forgot-password">Forgot Password?</a></button>
+        {# {% url 'password_reset' %} #}
+    </div> 
+    </form>
+
+    
+    <p class="mt-2 mx-5 text-center"><a href="#" class="text-decoration-none text-dark">For further support, you may visit the Help Center or contact our customer service team.</a></p>
+    <p  class="text-center justify-content-center align-item-center px-3 mt-4 fs-4">
+    <strong>JMOJ</strong>
+    <span class="Jmoj-logo m-auto mt-2"></span></p>
+</div> 
+
+{% endblock %} 
+
+   <!-- Bootstrap Bundle JS (includes Popper) -->
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

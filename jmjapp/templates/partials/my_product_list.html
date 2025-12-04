@@ -1,0 +1,37 @@
+{% load static %}
+
+{% regroup products.object_list by category as grouped_products %}
+
+{% for group in grouped_products %}
+    <!-- Category Title -->
+    <h3 class="w3-blue w3-padding-small mb-2 rounded-2 text-white">
+        {{ group.grouper.name }}
+    </h3>
+
+    <!-- Product Grid -->
+    {% for product in group.list %}
+        <div class="col-12 col-sm-6 col-md-4 col-lg-2 mb-1">
+            <div class="card h-100 shadow-sm rounded-3">
+                <a href="{{ product.get_absolute_url }}" class="text-decoration-none text-dark">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="card-img-top img-fluid rounded-top">
+                    {% else %}
+                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height:180px;">
+                            No Image
+                        </div>
+                    {% endif %}
+
+                    <div class="card-body p-2">
+                        <h6 class="card-title mb-1">{{ product.name }}</h6>
+                        <p class="text-success fw-bold mb-0">₦{{ product.price }}</p>
+                        {% if product.is_available %}
+                            <span class="badge bg-info text-dark mt-1">New</span>
+                        {% endif %}
+                    </div>
+                </a>
+            </div>   
+        </div>
+    {% endfor %}
+{% empty %}
+    <p class="text-muted text-center w3-text-red">No products available.</p>
+{% endfor %}

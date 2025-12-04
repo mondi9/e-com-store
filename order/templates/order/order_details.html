@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load form_filters%}
+{% load static%}
+
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Order: {{ order.id }} Details</h2>
+    <p><strong>Date:</strong> {{ order.order_date|date:"M d Y" }}</p>
+    <p><strong>Status:</strong> {{ order.status|title }}</p>
+    <p><strong>Shipping Address:</strong> {{ order.address }}</p>
+    <p><strong>Phone:</strong> {{ order.phone }}</p>
+
+    <h4 class="mt-4">Items</h4>
+    {% if order_items %}
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Unit Price</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order_items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>₦{{ item.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₦{{ item.get_total_price }}
+                    
+                    </td>
+                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h5>Total Amount: ₦{{ total_amount|floatformat:2 }}</h4>h5>
+        
+    {% else %}
+        <p>No items in this order.</p>
+    {% endif %}
+
+    {% if order.status == "pending" %}
+        <a href="{% url 'payment' order_id=order.id %}" class="btn btn-success mt-3">
+            Proceed to Payment
+        </a>
+    {% endif %}
+</div>
+{% endblock %}

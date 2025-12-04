@@ -1,0 +1,21 @@
+img.product-image {
+    width: 150px;
+    height: 150px;
+    object-fit: cover; 
+}
+
+p.card-text:hover {
+    background-color:rgba(245, 245, 13, 0);
+    
+} 
+
+p.roduct-not-avialable{
+    background-color: blue !important;
+
+}
+
+
+  /* product div container with a class called top_section */
+div .top_section{
+    background-color: #ddd;
+}

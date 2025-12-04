@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+
+
+{% block title %}{{product.name}}{% endblock %}
+
+{% block content %}
+
+
+
+<style>
+/* Default: Desktop (Bootstrap col-md-3 = 25%) */
+#relatedCarousel .product {
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+
+/* Tablets (≤ 768px): 2 per row */
+@media (max-width: 768px) {
+    #relatedCarousel .product {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+/* Small Phones (≤ 375px): 1 per row */
+@media (max-width: 375px) {
+    #relatedCarousel .product {
+        flex: 0 0 100%;
+        max-width: 100%;
+        padding: 0px;
+    }
+  div .detail_container{
+    padding: 0px !important;
+    margin: 0px !important;
+  }
+}
+</style>
+
+
+<div class="container detail_container mt-4" >
+    <div class="row">
+        <div class="col-md-6">
+            <img src="{{product.image.url}}" alt="{{ product.name }}" class="img-fluid rounded-1" style="width: 100%; height:400px; object-fit: cover;">
+
+        </div>
+        <div class="col-md-6 card  bg-light product-details">
+            <div class="card-body pe-1">
+                <h3 class="text-center text-dark bg-primary p-2 mb-0  rounded-1">Product Details</h3>
+                <h2 class="card-title text-dark">{{ product.name }}</h2>
+                <p class="card-text text-secondary"><strong>Price:</strong> {{ product.price }}</p>
+                <p class="card-text text-secondary"><strong>Seller:</strong> {{ product.seller }}</p>
+                <p class="card-text text-secondary"><strong>Quantity:</strong> {{ product.quantity }}</p>
+                {% if product.description %} 
+                     <p class="card-text text-secondary"><strong>Description:</strong><br>
+                     {{ product.description }}</p>
+                {% endif %}
+
+                {% if request.user.is_authenticated and request.user == product.seller.user %}
+                    <div class="mt-3 p-2 text-white rounded-4 ">
+                        <a href="{% url 'delete_seller_product' product.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                        <a href="{% url 'edit_seller_product' product.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                    </div>
+                {% else %}
+                    <a href="{% url 'contact_seller_view' product.id %}" 
+                    class="btn btn-info fw-bold text-white">Contact Seller</a>
+                {% endif %}
+        </div>
+    
+           {% if product.is_available and product.quantity > 0 %}
+                <p class="text-info p-3"><span class="badge bg-success"><strong>Avialable</strong></p>
+                
+                    <form method="post" action="{% url 'add_to_cart' product.pk %}" class="bg-secondary card p-2">
+                        {% csrf_token %}
+                        <input type="hidden" name="product_id" value="{{product.id }}">
+                        <!--<input type="number" name="quantity" value="1" min="1" class="form-control mb-2" style="width: 100px;">-->
+                        <button type="submit" class="btn btn-primary btn-sm">Add to cart</button>
+                    </form>
+                <!--seller can edit,delete -->
+           {% else %}
+                <p class="text-danger pt-4"><span class="badge bg-danger">Not Available</span></p>
+           {% endif %}
+
+        </div>
+    
+    <!--Related product code start -->
+    </div>
+   <section class="container top_section-1 mt-2" style="height:auto;">
+    <h3 class="text-center text-dark bg-info p-2  mb-0 rounded-1">Related Products</h3>
+
+    <div class="d-flex align-items-center mt-2">
+        <!-- Left Button -->
+        <button id="prevRelatedBtn" class="btn btn-outline-info me-2">&lt;</button>
+
+        <!-- Carousel Content -->
+        <div class="carousel-container d-flex flex-nowrap overflow-hidden" id="relatedCarousel">
+            {% for related_product in related_products %}
+            <div class="col-md-3 p-1 mx-1 bg-light mb-3 product">
+                <div class="card h-100 shadow-sm rounded-2">
+                    <a href="{{ related_product.get_absolute_url }}" class="text-decoration-none text-dark">
+                        
+                        {% if related_product.is_available %}
+                            <p class="bg-info text-dark m-0 px-2 py-1 small">New</p>
+                        {% endif %}
+                        
+                        {% if related_product.image %}
+                            <img src="{{ related_product.image.url }}" 
+                                 alt="{{ related_product.name }}" 
+                                 class="rounded-1 img-fluid product-image" 
+                                 style="width: 100%; height:190px; object-fit: cover;">
+                        {% else %}
+                            <div class="bg-danger text-white d-flex align-items-center justify-content-center" style="height:190px;">
+                                No image found
+                            </div>
+                        {% endif %}
+                    </a>
+                    
+                    <div class="card-body p-2">
+                        <p class="text-dark mb-1">Name: {{ related_product.name }}</p>
+                        <p class="text-secondary mb-1">Price: ₦{{ related_product.price }}</p>
+
+                        <form method="post" action="{% url 'add_to_cart' related_product.pk %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-primary btn-sm">Add to cart</button>
+                        </form>
+
+                        {% if related_product.is_available and related_product.quantity > 0 %}
+                            <span class="badge bg-success">Available</span>
+                        {% else %}
+                            <span class="badge bg-danger">Not Available</span>
+                        {% endif %}
+
+                        {% if related_product.is_available %}
+                            <p class="text-info mb-0">Quantity: {{ related_product.quantity }}</p>
+                        {% endif %}
+
+                        {% if request.user == related_product.seller.user %}
+                            <div class="mt-2">
+                                <a href="{% url 'delete_seller_product' related_product.pk %}" 
+                                   class="btn btn-danger btn-sm">Delete</a>
+                                <a href="{% url 'edit_seller_product' related_product.pk %}" 
+                                   class="btn btn-warning btn-sm">Edit</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+                <p class="text-center text-muted">No related products found.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Right Button -->
+        <button id="nextRelatedBtn" class="btn btn-outline-info ms-2">&gt;</button>
+    </div>
+</section>
+
+<script>
+    const relatedContainer = document.getElementById("relatedCarousel");
+    const nextRelatedBtn = document.getElementById("nextRelatedBtn");
+    const prevRelatedBtn = document.getElementById("prevRelatedBtn");
+
+    function getRelatedItemWidth() {
+        const product = relatedContainer.querySelector(".product");
+        return product ? product.offsetWidth + 16 : 220; // width + margin
+    }
+
+    function updateRelatedButtons() {
+        const maxScrollLeft = relatedContainer.scrollWidth - relatedContainer.clientWidth;
+        prevRelatedBtn.disabled = relatedContainer.scrollLeft <= 0;
+        nextRelatedBtn.disabled = relatedContainer.scrollLeft >= maxScrollLeft - 1;
+    }
+
+    nextRelatedBtn.addEventListener("click", () => {
+        relatedContainer.scrollBy({ left: getRelatedItemWidth(), behavior: "smooth" });
+    });
+
+    prevRelatedBtn.addEventListener("click", () => {
+        relatedContainer.scrollBy({ left: -getRelatedItemWidth(), behavior: "smooth" });
+    });
+
+    relatedContainer.addEventListener("scroll", updateRelatedButtons);
+    window.addEventListener("resize", updateRelatedButtons);
+    window.addEventListener("load", updateRelatedButtons);
+</script> 
+
+
+
+        
+</div>
+
+
+{% endblock %}

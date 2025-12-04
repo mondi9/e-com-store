@@ -1,0 +1,40 @@
+{% if orders %}
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title text-capitalize">{{ status }} Orders</h5>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in orders %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ order.id }}</td>
+                <td>{{ order.order_date|date:"M d, Y" }}</td>
+                <td>₦ {{ order.total_amount }}</td>
+                <td>
+                  <span class="badge 
+                    {% if order.status == 'paid' %}bg-success
+                    {% elif order.status == 'pending' %}bg-warning
+                    {% else %}bg-danger{% endif %}">
+                    {{ order.status|title }}
+                  </span>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% else %}
+  <div class="alert alert-info">No {{ status }} orders found.</div>
+{% endif %}

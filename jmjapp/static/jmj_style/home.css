@@ -1,0 +1,37 @@
+.banner-section-container{
+    background-image: url("/static/appimages/fut.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    min-height:400px;  
+    width: 100%; /* Full width */
+    color: white;       /* make text readable */
+    object-fit: cover; /* Ensures the image covers the section */
+    border-radius: 2px;
+    opacity: 1;
+}
+
+div.banner-text{
+    border: 5px solid grey;
+    border-radius: 4px;
+}
+
+
+section h3.shop-by-category-hover{
+    color:yellow !important;
+    text-shadow: 2p,4px,0px,6, #fff !important;
+
+} 
+
+.footer-icon {
+    width: 40px;  /* Shrink to any size you want */
+    height: auto;
+    margin: 5px;
+}
+
+
+
+
+
+
+/* This is Carousel for product images */

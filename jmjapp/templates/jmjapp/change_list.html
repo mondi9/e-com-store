@@ -1,0 +1,10 @@
+{% extends "auth_base" %}
+
+{% block content %}
+    {% if pending_count and pending_count > 0 %}
+        <div style="padding:10px; background:#ffdddd; border:1px solid red; color:red; margin-bottom:15px;">
+             <strong>{{ pending_count }}</strong> pending seller application{{ pending_count|pluralize }} need review!
+        </div>
+    {% endif %}
+    {{ block.super }}
+{% endblock %}

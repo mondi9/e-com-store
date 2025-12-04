@@ -1,0 +1,43 @@
+{% extends "auth_base.html" %}
+{% load static %}
+{% load form_filters %}
+
+{% block title %}Become a Seller {% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow-sm border-0 bg-light">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Apply to Become a Seller</h4>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Fill out your business information to start selling.</p>
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form.non_field_errors }}
+
+                        {% for field in form %}
+                            <div class="mb-3">
+                                {{ field.label_tag }}
+                                {{ field }}
+                                {% if field.errors %}
+                                    <div class="text-danger small">
+                                        {{ field.errors|striptags }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+
+                        <button type="submit" class="btn btn-success w-100">
+                            Submit Application
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+ </div>
+{% endblock %}

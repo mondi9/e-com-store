@@ -1,0 +1,39 @@
+html{
+    box-sizing: border-box;
+}
+h3.e-trade-bata-logo{
+    width: 70px;
+    height: 70px;
+    padding-top: 15px;
+    text-align: center;
+    background-color: darkgoldenrod;
+    border: solid darkgoldenrod 2px ;
+    border-radius: 50%;
+
+}
+
+button.my-button{
+    background-color: darkorange !important;
+}
+button.my-button:hover{
+    background-color: blue !important;
+}
+
+div a.forgot-password{
+    text-decoration: none;
+}
+
+div a.forgot-password:hover{
+    text-decoration: underline;
+}
+
+span.e-trade-bata-logo{
+    display: inline-block;
+    width: 70px;
+    height: 70px;
+    padding-top: 15px;
+    text-align: center;
+    background-color: darkgoldenrod;
+    border: solid darkgoldenrod 2px ;
+    border-radius: 50px;
+}

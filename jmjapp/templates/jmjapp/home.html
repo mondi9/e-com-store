@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+    
+{% block content %}
+   
+   <div class=" banner-section-container position-relative">
+        <div class="banner-text text-center ">
+            <h1 class="display-4 text-white fw-bold mt-2 pt-3">Welcome to JMOJ</h1>
+            <p class="lead text-white ">Your one-stop Hub for the latest products!</p>
+            <a href="{% url 'product_list' %}" class="btn btn-primary btn-lg mt-3">Shop Now</a>
+
+        </div>
+    </div>
+
+<!-- Section one start here newest products-->
+    <!-- Newest Products Section -->
+    <section class="container-fluid my-4">
+        <h3 class="text-start text-dark bg-primary p-2 mb-3 rounded-1">
+          Our Newest Products
+        </h3>
+      
+        <div class="position-relative">
+          <!-- Left Button -->
+          <button id="prevBtn" class="btn btn-outline-primary position-absolute top-50 start-0 translate-middle-y z-3">
+            &lt;
+          </button>
+      
+          <!-- Carousel Wrapper -->
+          <div class="overflow-hidden">
+            <div class="carousel-container d-flex" id="productCarousel">
+              {% for product in products %}
+                <div class="product card shadow-sm rounded-3 mx-2">
+                  <a href="{{ product.get_absolute_url }}" class="text-decoration-none text-dark">
+                    {% if product.image %}
+                      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="card-img-top rounded-top">
+                    {% else %}
+                      <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height:180px;">
+                        No Image
+                      </div>
+                    {% endif %}
+                    <div class="card-body p-2">
+                      <h6 class="card-title mb-1">{{ product.name }}</h6>
+                      <p class="card-text text-success fw-bold mb-0">₦{{ product.price }}</p>
+                      {% if product.is_available %}
+                        <span class="badge bg-info text-dark mt-1">New</span>
+                      {% endif %}
+                    </div>
+                  </a>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+      
+          <!-- Right Button -->
+          <button id="nextBtn" class="btn btn-outline-primary position-absolute top-50 end-0 translate-middle-y z-3">
+            &gt;
+          </button>
+        </div>
+      </section>
+         
+          <!-- Section one end here newest products-->
+      <!----------------------------------------------------------------------------------------------------------->
+          <!--section two start here-->
+          <section class="container-fluid my-1">
+              <h3 class="text-center show-by-category text-dark bg-primary p-2 mb-3 rounded-1">
+                  <a   class="text-decoration-none" href="{% url 'store_list2' %}">Shop by Categories</a>
+                  <span class="float-end clear fs-6"><a   class="text-decoration-none" href="{% url 'store_list2' %}">See All ></a></span>
+              </h3>
+             <div class="row">
+                  <!-- This page will load into home page list product card automatically -->
+                  {% for product in products %}
+                      <div  class="col-12 col-sm-6 col-md-4 col-lg-2 mb-1">
+                          <div class="card h-100 shadow-sm rounded-3">
+                              <a href="{{product.get_absolute_url}}" class="text-decoration-none text-dark"><!--add product details urls here -->
+                                  {% if product.image %}
+                                      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="card-img-top image-fluid rounded-top">
+                                  {% else %}
+                                      <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height:180px;">
+                                          No Image
+                                      </div>
+                                  {% endif %}
+      
+                                  <div class="card-body p-2">
+                                      <h6 class="card-title mb-1">{{ product.name }}</h6>
+                                      <p class="text-success fw-bold mb-0">₦{{ product.price }}</p>
+                                  {% if product.is_available %}
+                                      <span class="badge bg-info text-dark mt-1">New</span>
+                                  {% endif %}
+                                  </div>
+                              </a>
+                          </div>   
+                      </div>
+                      {% empty %}
+                      <p class="text-muted text-center w3-text-red"></p>
+                  {% endfor %} 
+              </div>
+          </section> 
+      <!-- section two end here-->
+      <!----------------------------------------------------------------------------------------------------------->
+          <!-- Senction three start here  shop by ctegories-->
+      
+          <section class="container-fluid my-1 py-1 ">
+              <div class="row" id="product-container">
+                  <!-- htmx auto load page start here-->
+                  {% include 'partials/my_product_list.html' %}
+      
+                  <!-- htmx auto load page end here-->
+              
+                  {% if products.has_next %}
+                      <!-- Invisible trigger element -->
+                      <div
+                          id="infinite-scroll-trigger"
+                          hx-get="{% url 'home' %}?page={{ products.next_page_number }}"
+                          hx-trigger="revealed"
+                          hx-swap="beforeend"
+                          hx-target="#product-container"
+                      >
+                      </div>
+                  {% endif %}
+                   
+                  <div id="loading-spinner" class="text-center mt-3" style="display:none;">
+                      <div class="spinner-border text-primary" role="status">
+                          <span class="visually-hidden">Loading...</span>
+                      </div>
+                  </div>
+              </div>
+          </section>
+      
+          <!--section two end -->
+          
+          
+      
+          <script>
+           // htmx page next button load  start here //
+              document.body.addEventListener('htmx:afterOnLoad', function(evt) {
+                  const trigger = document.getElementById('infinite-scroll-trigger');
+                  if (evt.detail.xhr.responseText.trim() === '') {
+                       trigger.remove(); // remove trigger if no more pages
+                  } else {
+                       // Increase next page number automatically
+                      const url = new URL(trigger.getAttribute('hx-get'), window.location.origin);
+                      let nextPage = parseInt(url.searchParams.get('page') || 1);
+                      url.searchParams.set('page', nextPage + 1);
+                      trigger.setAttribute('hx-get', url.pathname + '?' + url.searchParams.toString());
+                  }
+              }); 
+      
+              // loading spiner control start here
+      
+              document.body.addEventListener('htmx:beforeRequest', function() {
+                  document.getElementById('loading-spinner').style.display = 'block';
+              });
+              document.body.addEventListener('htmx:afterOnLoad', function() {
+                  document.getElementById('loading-spinner').style.display = 'none';
+              });
+              
+              // loading spiner control end here 
+          // htmx page next button load  end here //
+      
+      
+       <!-- ================== JS SCROLL CONTROL + AUTO SCROLL ================== -->
+      
+        document.addEventListener('DOMContentLoaded', function() {
+          const carousel = document.getElementById('productCarousel');
+          const prevBtn = document.getElementById('prevBtn');
+          const nextBtn = document.getElementById('nextBtn');
+          const scrollAmount = 250;
+          let autoScrollInterval;
+          let isHovered = false;
+      
+          // Manual Scroll
+          prevBtn.addEventListener('click', () => {
+            carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            resetAutoScroll();
+          });
+      
+          nextBtn.addEventListener('click', () => {
+            carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            resetAutoScroll();
+          });
+      
+          // Auto scroll every 4 seconds
+          function startAutoScroll() {
+            autoScrollInterval = setInterval(() => {
+              if (!isHovered) {
+                if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 10) {
+                  // Go back to start
+                  carousel.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                  carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                }
+              }
+            }, 4000);
+          }
+      
+          function stopAutoScroll() {
+            clearInterval(autoScrollInterval);
+          }
+      
+          function resetAutoScroll() {
+            stopAutoScroll();
+            startAutoScroll();
+          }
+      
+          // Pause when hovered
+          carousel.addEventListener('mouseenter', () => { isHovered = true; });
+          carousel.addEventListener('mouseleave', () => { isHovered = false; });
+      
+          // Stop auto-scroll when manually scrolling
+          carousel.addEventListener('scroll', () => {
+            resetAutoScroll();
+          });
+      
+          // Start the auto-scroll initially
+          startAutoScroll();
+        });
+      
+      
+      // Carousel control functionality start
+              
+          // Added these variable definitions
+          const container = document.getElementById("productCarousel");
+          const nextBtn = document.getElementById("nextBtn");
+          const prevBtn = document.getElementById("prevBtn");
+      
+          //  Calculates width of one product card
+          function getItemWidth() {
+              const product = container.querySelector(".product");
+              return product ? product.offsetWidth + 16 : 220; 
+          }
+      
+          // Enables/disables buttons when reaching carousel edges
+          function updateButtons() {
+              const maxScrollLeft = container.scrollWidth - container.clientWidth;
+              prevBtn.disabled = container.scrollLeft <= 0;
+              nextBtn.disabled = container.scrollLeft >= maxScrollLeft - 1;
+          }
+      
+          // Scroll forward one product
+          nextBtn.addEventListener("click", () => {
+              container.scrollBy({ left: getItemWidth(), behavior: "smooth" });
+          });
+      
+          // Scroll backward one product
+          prevBtn.addEventListener("click", () => {
+              container.scrollBy({ left: -getItemWidth(), behavior: "smooth" });
+          });
+      
+          // Update button states dynamically
+          container.addEventListener("scroll", updateButtons);
+          window.addEventListener("resize", updateButtons);
+          window.addEventListener("load", updateButtons); 
+      
+      
+      </script>
+
+    
+
+
+    {% endblock %}

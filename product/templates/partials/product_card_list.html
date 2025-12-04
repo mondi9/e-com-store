@@ -1,0 +1,24 @@
+{% for product in products %}
+    <div class="col-6 col-sm-4 col-md-2 mb-3">
+        <div class="card h-100 shadow-sm">
+            <a href="{{ product.get_absolute_url }}" class="text-decoration-none text-dark">
+                {% if product.is_available %}
+                    <span class="badge bg-info position-absolute m-2">New</span>
+                {% endif %}
+
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" 
+                        alt="{{ product.name }}" 
+                        class="card-img-top"
+                        style="height:200px; object-fit:cover;">
+                {% else %}
+                    <div class="bg-danger text-white text-center p-5">No Image</div>
+                {% endif %}
+            </a>
+            <div class="card-body text-center">
+                <h6 class="card-title">{{ product.name }}</h6>
+                <p class="text-muted">₦{{ product.price }}</p>
+            </div>
+        </div>
+    </div>
+{% endfor %}

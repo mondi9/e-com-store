@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Product Page{% endblock title %}
+
+{% block content %}
+
+
+<h2 class="text-center text-dark py-3 my-3 text-uppercase">Product List Page</h2>
+
+<section class="container-fluid top_section-1" style="height:auto;">
+
+    {% if category or query %}
+        <!-- Category or Search Result Display -->
+        <h3 class="text-center text-dark bg-info p-2 mb-4 rounded-1">
+            {% if category %} {{ category.name }} {% elif query %} Search Results for "{{ query }}" {% endif %}
+        </h3>
+
+        <div class="row g-3">
+            {% for product in products %}
+                <div class="col-6 col-sm-4 col-md-3">
+                    <div class="card h-100 shadow-sm">
+                        <a href="{{ product.get_absolute_url }}" class="text-decoration-none text-dark">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="card-img-top"
+                                     style="height:200px; object-fit:cover;">
+                            {% else %}
+                                <div class="bg-danger text-white text-center p-5">No Image</div>
+                            {% endif %}
+                        </a>
+                        <div class="card-body text-start">
+                            <h6 class="card-title"><strong>Name:</strong> {{ product.name }}</h6>
+                            <p class="text-muted"><strong>Price:</strong> ₦{{ product.price }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="text-center text-muted">No products found.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        <div class="text-center my-3">
+            {% if products.has_previous %}
+                <a href="?page={{ products.previous_page_number }}" class="btn btn-outline-primary">Previous</a>
+            {% endif %}
+
+            <span class="mx-2">Page {{ products.number }} of {{ products.paginator.num_pages }}</span>
+
+            {% if products.has_next %}
+                <a href="?page={{ products.next_page_number }}" class="btn btn-outline-primary">Next</a>
+            {% endif %}
+        </div>
+
+    {% else %}
+        <!-- Homepage Category Sections -->
+        {% for item in categories_with_products %}
+            {% with category=item.category products=item.products %}
+                <h3 class="text-center text-dark w3-hover-gray w3-blue p-2 mb-3 rounded-1">
+                    {{ category.name }}
+                </h3>
+
+                <div class="row g-3" id="category-products-{{ category.slug }}">
+                    {% for product in products %}
+                        <div class="col-6 col-sm-4 col-md-3">
+                            <div class="card h-100 shadow-sm">
+                                <a href="{{ product.get_absolute_url }}" class="text-decoration-none text-dark">
+                                    {% if product.is_available %}
+                                        <span class="badge bg-info position-absolute m-2">New</span>
+                                    {% endif %}
+                                    {% if product.image %}
+                                        <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                                             class="card-img-top" style="height:200px; object-fit:cover;">
+                                    {% else %}
+                                        <div class="bg-danger text-white text-center p-5">No Image</div>
+                                    {% endif %}
+                                </a>
+                                <div class="card-body text-start">
+                                    <h6 class="card-title"><strong>Name: </strong> {{ product.name }}</h6>
+                                    <p class="text-muted"><strong>Price: </strong> ₦{{ product.price }}</p>
+                                    <p class="text-black"><strong>Description:</strong> {{ product.description|truncatechars:50 }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                {% if products|length >= 5 %}
+                    <div class="text-center my-3">
+                        <button class="btn btn-outline-primary load-more-btn"
+                                data-category-slug="{{ category.slug }}"
+                                data-offset="5">
+                            Load More
+                        </button>
+                    </div>
+                {% endif %}
+            {% endwith %}
+        {% endfor %}
+    {% endif %}
+</section>
+
+<!-- Load More Script -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const buttons = document.querySelectorAll(".load-more-btn");
+
+    buttons.forEach(button => {
+        button.addEventListener("click", () => {
+            const slug = button.dataset.categorySlug;
+            let offset = parseInt(button.dataset.offset);
+            const url = `/product/load-more/${slug}/?offset=${offset}`;
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById(`category-products-${slug}`)
+                        .insertAdjacentHTML('beforeend', data.html);
+
+                    if (data.has_more) {
+                        button.dataset.offset = offset + 5;
+                    } else {
+                        button.remove();
+                    }
+                })
+                .catch(err => console.error('Load more error:', err));
+        });
+    });
+});
+</script>
+
+
+{% endblock %}

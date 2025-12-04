@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4">Confirm Your Payment</h2>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Order: {{ order.id }}</h5>
+      <p><strong>Status:</strong> {{ order.status|default:"Pending" }}</p>
+      <p><strong>Shipping Address:</strong> {{ order.address }}</p>
+      <p><strong>Phone:</strong> {{ order.phone }}</p>
+    </div>
+  </div>
+
+  <h4>Order Items</h4>
+  <table class="table table-bordered table-strip">
+    <thead class="thead-light">
+      <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price (Each)</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in order_items %}
+      <tr>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₦{{ item.price }}</td>
+        <td>₦{{ item.get_total_price }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h5 class="mt-4">Total Amount: <strong>₦{{ order.get_total_amount}}</strong></h5>
+
+  <form method="post" class="mt-4">
+    {% csrf_token %}
+    <div class="form-group">
+      <label for="provider">Select Payment Provider:</label>
+      <select name="provider" id="provider" class="form-control" required>
+        <option value="">-- Choose --</option>
+        <!-- <option value="credit_card">Credit Card</option> -->
+        <option value="paystack">Paystack</option>
+        <!-- <option value="paypal">PayPal</option> -->
+        <!-- <option value="stripe">Stripe</option> -->
+        <!-- <option value="cod">Cash on Delivery</option> -->
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">Pay Now</button>
+  </form>
+</div>
+{% endblock %}

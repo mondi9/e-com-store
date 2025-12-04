@@ -1,0 +1,374 @@
+{% load static %}
+{% load category_helpers %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JMOJ</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'my_css/w3.css' %}">
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+    <link rel="stylesheet" href="{% static 'jmj_style/home.css' %}">
+    <link rel="stylesheet" href="{% static 'my_css/product.css' %}">
+    <script src="{% static 'fontawesomefree/js/all.min.js' %}"></script>
+    <link href="{% static 'fontawesomefree/css/all.min.css' %}" rel="stylesheet" type="text/css">
+    <style>
+            /* Responsive styles for smaller screens */
+
+        @media only screen and (max-width: 600px) {
+            .main-navbar .top-navbar .nav-link{
+                font-size: 12px;
+                padding: 8px 10px;
+            }
+        }
+
+        /* Enable multi-level dropdowns on hover */
+        .dropdown-submenu {
+            position: relative;
+        }
+
+        .dropdown-submenu .dropdown-menu {
+            top: 0;
+            left: 100%;
+            margin-top: -1px;
+        }
+
+        .dropdown-submenu:hover > .dropdown-menu {
+            display: block;
+        }
+       
+        /* Carousel Styles Start Here */
+
+        /* Carousel Container */
+        .carousel-container {
+            display: flex;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            gap: 1rem;
+        }
+
+        /* Product Item */
+        .product {
+            flex: 0 0 auto;
+            min-width: 200px;
+            max-width: 220px;
+        }
+
+        /* Product Card */
+        .product.card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .product.card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Product Image */
+        .product img {
+            max-width: 70%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+
+        /* partner-icon */
+        
+        .icon-image-container {
+            width: 120px;
+            height: 70px;
+            background: #f5f5f5;   /* Makes them circular */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .icon-image-container:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+        }
+        
+        .partner-icon {
+            width: 60%;   /* Increased from 70% */
+            height: auto;
+            object-fit: contain;
+        }
+        
+
+
+        /* Responsive items per screen */
+        @media (min-width: 1200px) {
+            .product {
+            width: calc(100% / 6); /* Show ~6 items */
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .product {
+            width: calc(100% / 4); /* Show ~4 items */
+            }
+        }
+
+        @media (max-width: 767px) {
+            .product {
+            width: calc(100% / 3); /* Show ~2 items */
+            }
+        } 
+
+        /* Carousel Styles Start Here  End */
+    </style>
+    <script>
+        document.querySelectorAll('.dropdown-submenu').forEach(function (element) {
+            element.addEventListener('mouseenter', function () {
+                let menu = element.querySelector('.dropdown-menu');
+                if(menu) menu.classList.add('show');
+            });
+            element.addEventListener('mouseleave', function () {
+                let menu = element.querySelector('.dropdown-menu');
+                if(menu) menu.classList.remove('show');
+            });
+        });
+    </script>
+     
+</head>
+<body>
+<!--header start here-->
+    <header>
+    <div class="main-navbar shadow-sm sticky-top"><!--main-navbar here-->
+        <div class="top-navbar">
+            <div class="container-fluid">
+
+                <div class="row">
+                    <div class="col-md-2 my-auto d-none d-sm-none d-md-block d-lg-block">
+                        <h5 class="brand-name text-white">JMOJ</h5>
+                    </div>
+
+                    <div class="col-md-5 my-auto">
+                        <form method="GET" action="{% url 'product_list' %}" role="search">
+                            {% csrf_token %}
+                            <div class="input-group">
+                                <input type="search" name="q" value="{{ query }}" placeholder="Search your product" class="form-control"/>
+                                <button class="btn  bg-warning"  type="submit"> 
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="col-md-5 my-auto">
+                        <ul class="nav justify-content-end">
+                             <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="my-navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                 
+                                <i class="fa fa-user ps-1 text-dark"></i> Account </a>
+                                <ul class="dropdown-menu" aria-labelledby="my-navbarDropdown">
+                                {% if not user.is_authenticated %}
+                                <li><a class="dropdown-item text-bg-info rounded-1 " href="{% url 'login' %}"> Sign in</a></li>
+                                {% endif %}
+
+                                {% if user.is_authenticated %}
+                                <li><a class="dropdown-item" href="{% url 'user_customer_dashboard' %}"><i class="fa fa-user"></i> My Account</a></li>
+                                <li><a class="dropdown-item" href="{% url 'order' %}"><i class="fa fa-list"></i> Orders</a></li>
+                                <li><a class="dropdown-item" href="{% url 'cart_list_view' %}"><i class="fa fa-shopping-cart"></i>cart{{cart_item_count}}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'logout_confirmation' %}"><i class="fa fa-sign-out"></i> Logout</a></li>
+                                {% endif %}
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="my-navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-question"></i> Help</a>
+                                <ul class="dropdown-menu" aria-labelledby="my-navbarDropdown">
+                                    <li><a class="dropdown-item" href="{% url 'help_index' %}"> Help Center</a></li>
+                                    <li><a class="dropdown-item" href="#"> Place an Order</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'payment_options' %}"> Payment Option</a></li>
+                                    <li><a class="dropdown-item" href="#"> Track an Order</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'cancel_order' %}"> Cancel an Order</a></li>
+                                    <li><a class="dropdown-item" href="#"> Returns & Refunds</a></li>
+                                    <li><a class="dropdown-item" href="#"> Report a Product</a></li>
+                                    <li class="p-3 bg-white"><a class="dropdown-item bg-info rounded text-white" href="#"> Live Coming Soon</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-warning" href="{% url 'cart_list_view' %}">
+                                    <i class="fa fa-shopping-cart"></i> Cart(<span>{{cart_item_count}}</span>)
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--navigation start here-->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand d-block d-sm-block d-md-none d-lg-none" href="#">
+                    JMOJ
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarContent"><!--collapsing menu items start here-->
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'home' %}">Home</a>
+                        </li>
+                    <!--nav dropdown start here -->
+
+                                {% category_menu %}
+
+
+                    <!-- nav dropdown ends here -->
+                    </ul>
+                </div><!--collapsing menu items end here-->
+
+    </div>
+    </nav><!--navigation end here-->
+   </div><!--main-navbar end-->
+</header>
+<!--header end here-->
+
+{% if messages %}
+    <ul>
+      {% for message in messages %}
+        <li class="alert alert-info">{{ message }}</li>
+      {% endfor %}
+    </ul>
+{% endif %}
+
+    <main class="container-fluid mb-4 mt-0">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <!--app download and news subscribe section start here-->
+
+    <div class="container-fluid bg-primary text-center text-white  p-2"> 
+        <div class="row">  
+            <div class="col-md-4 col-lg-3">
+                <h2 class="text-white">JMOJ</h2>  
+            </div>
+            <!--include news letter control start-->
+
+            {% include 'newsletter/subscribe_section_newsletter.html' %}
+             <!--include news letter control  end-->
+            <div class="col-md-4 col-lg-4">
+                <h4 class="text-white">DOWNLOAD JMOJ FREE APP</h4>
+                <p class="">Get access to exclusive offers!.</p>
+                <div class="row">
+                    <div class="col-6 my-col">
+                        <a href="#"><i class="fa-brands fa-apple fs-5 fw-bold  text-white"></i></a>
+                        <span class="text-white">Download On</span>
+                        <span class="text-warning">App Store</span>
+                    </div>
+                    <div class="col-6 my-col">
+                        <a href="#"><i class="fa-brands fa-google-play fs-5 fw-bold text-white"></i></a>
+                        <span class="text-white">Get IT ON</span>
+                        <span class="text-warning"> Google Play</span>
+                    </div>
+
+                </div>
+        </div>
+     </div>
+    </div> <!--app download and news subscribe section end here-->
+    <!--footer section start here-->
+    <footer class="bg-light text-center text-md-center ">
+        <div class="container-fluid p-md-4 text-center bg-secondary"><!--container for all footer items start here-->
+             <div class="container footer-second-container text-center text-sm-start" style="height: auto; margin:auto">
+                <div class="row text-white"> <!--row containing all the footer link start here-->
+                    <div class="col-md-4  my_ul">
+                        <h5 class="text-uppercase lead ">Help Center</h5>
+                        <ul class="list-unstyled">
+                            <li class=""><a class="text-decoration-none" href="#">Chat with us</a></li>
+                            <li class=""><a class="text-decoration-none" href="{% url 'help_index' %}">Help Center</a></li>
+                            <li class=""><a class="text-decoration-none" href="{% url 'contact' %}">Contact Us</a></li>    
+                        </ul>
+                        <h5 class="text-uppercase lead ">Useful Links</h5>
+                        <ul class="list-unstyled">
+                            <li class=""><a class="text-decoration-none" href="#">Service Center</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">How to shop on JMOJ</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">Delivery options and timelines</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">How to return a product on JMOJ</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">Corporate and bulk purchases</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">Report a Product</a></li>
+                            <li class=""><a class="text-decoration-none" href="#">Dispute Resolution Policy</a></li>
+                            <li class=""><a class="text-decoration-none" href="{% url 'refund' %}">Returns & Refund Timeline</a></li>
+                        
+                        </ul>
+                    </div>
+    
+                <div class="col-md-4 my-auto my_ul">
+                    <h5 class="text-uppercase lead">about JMOJ</h5>
+                    <ul class="list-unstyled">
+                        <li class=""><a class="text-decoration-none" href="#" class="me-4 text-reset">About us</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">JMOJ careers</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">Terms and Conditions</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">Privacy Policy</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">JMOJ Store Credit Terms & Conditions</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">Official Stores</a></li>
+                    </ul>
+                    
+               </div>
+    
+                <div class="col-md-4 my_ul">
+                    <h5 class="text-uppercase lead ">Follow Us</h5>
+                    <ul class="list-unstyled">
+                        <li class=""><a class="text-decoration-none" href="#" class="">Facebook</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">Instagram</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">Twitter</a></li>
+                        <li class=""><a class="text-decoration-none" href="#" class="">TikTok</a></li>
+                    </ul>
+    
+                </div>
+                <h1 class="text-white lead text-center">Partnership</h1>
+            <div class="d-flex justify-content-evenly flex-wrap justify-content-center mb-2 payment-icons">
+                <div class="icon-image-container">
+                    <img src="{% static 'appimages/Mastercard.png' %}" alt="Payment" class="partner-icon">
+                </div>
+
+                <div class="icon-image-container">
+                  <img src="{% static 'appimages/Verve.png' %}" class="partner-icon" alt="Payment">
+                </div>
+
+
+            <div class="icon-image-container">
+                 <img src="{% static 'appimages/Opay.jpg' %}" class="partner-icon" alt="Payment">
+            </div>
+
+            <div class="icon-image-container">
+                <img src="{% static 'appimages/Visa.png' %}" class="partner-icon" alt="Payment">
+            </div>
+        </div>
+
+            </div><!--row containing all the footer link end here-->
+        </div>
+        
+<!--payment method position-->
+    <hr class="text-dark" style="height: 1px; background-color: #000;">
+
+    <ul class="d-flex justify-content-center align-items-center list-unstyled  my_ul">
+        <li class="me-4 "><a class="text-decoration-none" href="$">OPAY</a></li>
+        <li class=""> <a  class="text-decoration-none" href="">DELIVERY</a></li>
+    </ul>
+
+        <div class="text-center p-3 m-0  text-white">
+            © 2025 JMOJ. All rights reserved.
+        </div>
+    </div><!--container for all footer items start here-->
+</footer>
+    <!--footer section start here-->
+    
+    <!-- Bootstrap Bundle JS (includes Popper) -->
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+</body>
+</html>

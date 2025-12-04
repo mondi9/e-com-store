@@ -1,0 +1,37 @@
+# Python bytecode
+_pycache_/
+*.py[cod]
+*.pyo
+
+# Django migrations (keep _init_.py)
+*/migrations/.py
+!/migrations/_init_.py
+
+# Environment / secrets
+.env
+venv/
+env/
+
+# VSCode / IDEs
+.vscode/
+.idea/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Static/media root (optional)
+staticfiles/
+media/
+
+# Build artifacts
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Misc
+*.bak

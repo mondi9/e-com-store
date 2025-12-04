@@ -1,0 +1,40 @@
+<div class="row g-3">
+    <!-- Paid Orders -->
+    <div class="col-md-4">
+        <div class="card text-white bg-success shadow-sm order-card"
+             data-type="paid"
+             onclick="loadOrderDetails('paid')"
+             style="cursor:pointer;">
+            <div class="card-body text-center">
+                <h5 class="card-title">Paid Orders</h5>
+                <p class="display-6 fw-bold">{{ paid_orders }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Orders -->
+    <div class="col-md-4">
+        <div class="card text-white bg-warning shadow-sm order-card"
+             data-type="pending"
+             onclick="loadOrderDetails('pending')"
+             style="cursor:pointer;">
+            <div class="card-body text-center">
+                <h5 class="card-title">Pending Orders</h5>
+                <p class="display-6 fw-bold">{{ pending_orders }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Failed Orders -->
+    <div class="col-md-4">
+        <div class="card text-white bg-danger shadow-sm order-card"
+             data-type="failed"
+             onclick="loadOrderDetails('failed')"
+             style="cursor:pointer;">
+            <div class="card-body text-center">
+                <h5 class="card-title">Failed Orders</h5>
+                <p class="display-6 fw-bold">{{ failed_orders }}</p>
+            </div>
+        </div>
+    </div>
+</div>

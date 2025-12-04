@@ -1,0 +1,380 @@
+{% load static %} 
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>E TRADE-BATA</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+
+    <link rel="stylesheet" href="{% static 'my_css/w3.css' %}">
+    <link rel="stylesheet" href="{% static 'jmj_style/become_seller.css' %}">
+    <link rel="stylesheet" href="{% static 'jmj_style/update_style.css' %}">
+    <link rel="stylesheet" href="{% static 'jmj_style/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'jmj_style/home.css' %}">
+    <script src="{% static 'fontawesomefree/js/all.min.js' %}"></script>
+    <link href="{% static 'fontawesomefree/css/all.min.css' %}" rel="stylesheet" type="text/css"> 
+
+    <style> 
+   /* Highlight active card  start here */
+    .order-card.active {
+        outline: 4px solid #0d6efd;  /* blue highlight border */
+        transform: scale(1.03);
+        transition: all 0.3s ease;
+    }
+  /* Highlight active card  start end here*/
+
+    /* Default: spinner hidden */ 
+
+    .htmx-indicator { display: none; }
+     /* Show spinner only when request is active */
+
+     .htmx-request .htmx-indicator { 
+        display: block !important; 
+        
+        } 
+
+
+        .htmx-indicator {
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        }
+        .htmx-request .htmx-indicator {
+        opacity: 1;
+        }
+
+     /* Optional: Fade-in animation for new content */
+      .htmx-settling .card {
+         animation: fadeIn 0.4s ease-in; 
+        } 
+
+
+      .htmx-indicator { 
+        display: none; 
+        opacity: 0; 
+        transition: opacity 0.3s ease; 
+        }
+
+         .htmx-request .htmx-indicator { 
+        display: block !important; 
+        opacity: 1; 
+        }
+
+       
+        .htmx-request .htmx-indicator {
+        opacity: 1;
+        }
+
+        @keyframes fadeIn { 
+            from { 
+                opacity: 0; 
+                transform: translateY(8px);
+            }
+            to { opacity: 1; 
+             transform: translateY(0); 
+            } 
+        } 
+      
+    </style>
+</head>
+<body>
+<div class=" container-fluid mb-5"><!--main container start here-->
+   <div class="row"><!--row container-->
+     <!-- sidebar -->
+     <div class="col-md-3 bg-light border-end vh-auto pt-4">
+         <h3 class="text-center">My Dashboard</h3>
+               <div class="text-center ">
+              {% if customer.profile_image %}
+                  <img src="{{ customer.profile_image.url }}" class="img-thumbnail  user_profile_image " alt=" picture">
+                {% else %}
+                   <img src="{% static 'default_profile.png' %}" class="img-thumbnail user_profile_image "  alt=" picture">
+                {% endif %}
+            <h5 class="mt-2">Welcome!. {{ customer.user.username }}</h5>   
+         </div>
+         
+        <ul class="nav flex-column nav-pills">
+            <li class="nav-item">
+             <a  class="nav-link active" data-bs-toggle="pill"  href="#profile">View Your Profile  {{customer.user.username}}</a>
+            </li>
+        
+    <!-- Shared nav links for all users -->
+    <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="pill" href="#order">Orders</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="pill" href="#payments">Payments</a>
+    </li>
+   
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'edit_customer_profile' %}">Edit Profile</a>
+    </li>
+      
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'logout_confirmation' %}">Logout</a>
+    </li>
+    <!-- ----------------------------------------------------------------------- -->
+    <!-- Only for sellers -->
+
+       {% if is_seller %}
+         <li class="nav-item">
+         <a class="nav-link" href="{% url 'add_new_product' %}">Add New Items</a>
+         </li>
+      {% endif %}
+
+       {% if recent_product %}
+       <li class="nav-item">
+           <a href="{% url 'edit_seller_product' recent_product.slug%}" class="btn btn-warning">
+           Edit Recent Product
+          </a>
+         </li>
+    {% else %}
+         <p>You have no products yet.</p>
+         
+   {% endif %}
+   
+
+   <!-- Only for sellers end here -->
+   <!-- -------------------------------------------------------------------------- -->
+
+      <li class="nav-item">
+            <a class="nav-link" href="{% url 'home' %}">Back to Home</a>
+      </li>
+    
+         </ul>
+     </div>
+        <!--main content column-->
+    <div class="col-md-9 pt-4">
+        
+        <!-- ==================== ORDER STATS ==================== -->
+        <div 
+            id="order-stats-container"
+            hx-get="{% url 'cust_prod_ord_staticistics' %}"
+            hx-trigger="load, every 10s"
+            hx-target="#order-stats-container"
+            hx-swap="innerHTML"
+            hx-indicator="#loading-spinner"
+            hx-on::after-settle="restoreLastDetailPane()"
+        >
+            {% include 'partials/_order_stats_partial.html' %}
+        </div>
+
+        <!-- ==================== ORDER DETAIL PANE ==================== -->
+        <div id="order-detail-pane" class="mt-4">
+            <p class="text-muted">Click a card above to view detailed orders.</p>
+        </div>
+
+        <!-- ==================== LOADING SPINNER ==================== -->
+        <div id="loading-spinner" class="htmx-indicator text-center my-4">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <!-- ==================== MANUAL REFRESH BUTTON ==================== -->
+        <div class="text-center my-3">
+            <button 
+                class="btn btn-outline-primary"
+                hx-get="{% url 'cust_prod_ord_staticistics' %}"
+                hx-target="#order-stats-container"
+                hx-swap="innerHTML"
+                hx-indicator="#loading-spinner"
+            >
+                Refresh Order Stats
+            </button>
+        </div> 
+
+   {% block scripts %}
+<!-- ==================== SCRIPT ==================== -->
+<script>
+    function loadOrderDetails(type) {
+        console.log("Clicked:", type);
+
+        // Save selected type
+        localStorage.setItem("last_order_tab", type);
+
+        // Remove old highlight
+        document.querySelectorAll('.order-card').forEach(card => {
+            card.classList.remove('active');
+        });
+
+        // Highlight the clicked one
+        const activeCard = document.querySelector(`.order-card[data-type="${type}"]`);
+        if (activeCard) activeCard.classList.add('active');
+
+        // Fetch order details via HTMX
+        htmx.ajax('GET', "{% url 'customer_order_list' 'status_placeholder' %}".replace('status_placeholder', type), {
+            target: '#order-detail-pane',
+            swap: 'innerHTML'
+        });
+    }
+
+    // Restore last opened tab and highlight
+    function restoreLastDetailPane() {
+        const lastType = localStorage.getItem("last_order_tab");
+        if (lastType) {
+            console.log("Restoring:", lastType);
+
+            // Highlight saved card
+            const savedCard = document.querySelector(`.order-card[data-type="${lastType}"]`);
+            if (savedCard) savedCard.classList.add('active');
+
+            // Reload orders
+            htmx.ajax('GET', "{% url 'customer_order_list' 'status_placeholder' %}".replace('status_placeholder', lastType), {
+                target: '#order-detail-pane',
+                swap: 'innerHTML'
+            });
+        }
+    }
+    </script>
+{% endblock %}
+    <!-- ---------------------------------------------------------------------------  -->
+            <div class="tab-content"><!--tab  container-->
+            <!--Profile overview-->
+            <div class="tab-pane fade show" id="profile">
+            <h3>Profile Information</h3>
+                <table class="table table-bordered mt-3">
+
+                    <tr>
+                   <td>{{ customer.first_name }} {{ customer.last_name }}</td>
+                   </tr>
+                   
+                   <tr>
+                   <th>Email <td>{{ customer.user.email }}</td></th>
+                   </tr>
+
+                   <tr>
+                   <th>Phone <td>{{ customer.phone }}</td></th>
+                   </tr>
+
+                   <tr>
+                   <th>Gender <td>{{ customer.gender}}</td></th>
+                   </tr>
+
+                   <tr>
+                   <th>Address <td>{{ customer.address }}</td></th>
+                   </tr>
+
+                <tr>
+                   <th>Status <td>{{ customer.status }}</td></th>
+                </tr>
+            </table>
+                  <!-- Buyer/Seller Conditional -->
+                    {% if is_seller %}
+                        <h4 class="mt-4">Your Products ({{ product_count }})</h4>
+                        {% if seller_products %}
+                            <ul class="list-group mb-3">
+                                {% for product in seller_products %}
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        {{ product.name }} - {{ product.price }}
+                                        <small class="text-muted">{{ product.created_date|date:"Y-m-d" }}</small>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                            {% if products %}
+                                <p><strong>Most Recent Product:</strong> {{ products.name }} - ₦{{ products.price }}</p>
+                            {% endif %}
+                        {% else %}
+                            <p>You have no products yet.</p>
+                        {% endif %}
+                    {% else %}
+                        <div class="alert alert-info mt-4">
+                            You are currently a <strong>buyer</strong>.
+                            Want to sell products? <a href="{% url 'become_seller' %}">Apply to become a seller</a>.
+                        </div>
+                    {% endif %}
+            </div>
+            
+        <!-- Order Tab-->
+    
+        <!-- Order Tab-->
+<div class="tab-pane fade" id="order">
+    <h3>Order History</h3>
+
+    {% if all_orders %}
+    <table class="table table-bordered table-striped mt-3">
+        <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Items</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for order in all_orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.customer.user.username }}</td>
+                <td>{{ order.order_date|date:"Y-m-d" }}</td>
+                <td>{{ order.get_status_display }}</td>
+                <td>${{ order.get_total_amount }}</td>
+                <td>
+                    <ul>
+                        {% for item in order.items.all %}
+                            <li>{{ item.product.name }} (x{{ item.quantity }})</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+                <td>
+                    <a href="{% url 'order_detail' order.id %}" class="btn btn-sm btn-primary">View</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>You have no orders yet.</p>
+    {% endif %}
+</div>
+
+        <!--payments Tab start here -->
+    <div class="tab-pane fade" id="payments">
+        <h3 >Payments Information</h3>
+    <div class="table-responsive mt-3">
+         <table class="table table-striped">
+         <thead>
+            <tr>
+               <th>Customer</th>
+               <th>Provider</th>
+               <th>Payment Type</th>
+               <th>Amount</th>
+               <th>Expired Date </th>
+               <th>Payment Date</th>
+               <th>Updated Date </th>
+               <th>Status</th> 
+            </tr>
+         </thead>
+      <tbody>
+      {% for payment in payments %}
+         <tr class="text-truncate">
+           <td>{{ payment.customer }}</td>
+           <td>{{ payment.provider }}</td>
+           <td>{{ payment.get_payment_type_display }}</td>
+           <td>${{ payment.amount }}</td>
+           <td>{{ payment.expired_date}}</td>
+           <td>{{ payment.payment_date|date:"Y-m-d" }}</td>
+           <td>{{ payment.updated_date }}</td>
+           <td>{{ payment.get_status_display }}</td>
+           
+         </tr>
+      {% empty %}
+            <tr><td colspan="5">No payments found.</td></tr>
+      {% endfor %}
+  </tbody>
+   </table>
+   </div><!--payments Tab start end -->
+   </div>  
+   </div><!--tab  container end here-->
+   </div><!--main content column end here-->
+   </div><!--row end here-->
+ 
+</div> 
+ <!-- Bootstrap Bundle JS (includes Popper) -->
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>  
+<script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</body>
+</html>

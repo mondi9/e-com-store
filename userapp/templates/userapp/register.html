@@ -1,0 +1,64 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>E TRADE-BATA</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'my_css/w3.css' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'my_css/register.css' %}">
+    <script src="{% static 'fontawesomefree/js/all.min.js' %}"></script>
+    <link href="{% static 'fontawesomefree/css/all.min.css' %}" rel="stylesheet" type="text/css">
+    
+</head>
+<body>
+
+
+{% block content %}
+
+<div class="container m-auto   bg-light  w-50 w3-mobile  rounded-4">
+    <h2 class="text-center text-info">Sign up</h2>
+    <form class=""  method="POST" action="{% url 'signup' %}" >
+      {% csrf_token %}
+
+      <div class="mb-3">
+         <label class="d-inline-block mb-2">Username:</label><br>
+           {{form.username}}
+      </div>
+      <div class="mb-3">
+         <label class="d-inline-block mb-2">Email:</label><br>
+           {{form.email}}
+      </div>
+      <div class="mb-3">
+         <label class="d-inline-block mb-2">Password:</label><br>
+           {{form.password1}}
+      </div>
+      <div class="mb-3">
+         <label class="d-inline-block mb-2">Confirm Password:</label><br>
+           {{form.password2}}
+      </div>
+       
+      {% if form.errors or form.non_field_errors%}
+         <div class="mb-3 p-3 bg-warning rounded-3">
+             {% for field in form %}
+                {{field.errors}}
+             {% endfor %}
+             {{form.non_field_errors}}
+         </div>
+      {% endif %}
+    <button class=" btn btn-primary text-white p-2 mb-2 btn-lg register">Submit</button>  
+    </form>
+
+    
+
+</div>
+
+{% endblock %} 
+
+   <!-- Bootstrap Bundle JS (includes Popper) -->
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

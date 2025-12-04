@@ -1,0 +1,146 @@
+{% load static %}
+{% load category_helpers %}
+
+<style>
+  /* ===== Dropdown Styling ===== */
+  .dropdown-menu {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    transform: translateY(10px);
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    background: #fff;
+    border: 1px solid #eee;
+    min-width: 220px;
+    padding: 10px 0;
+  }
+
+  .dropdown:hover > .dropdown-menu {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #0000ff;
+  }
+
+  /* ===== Submenu Styling ===== */
+  .dropdown-submenu {
+    position: relative;
+  }
+
+  .dropdown-submenu > .dropdown-menu {
+    top: 0;
+    left: 100%;
+    margin-left: 0;
+    display: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .dropdown-submenu:hover > .dropdown-menu {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .dropdown-submenu > a::after {
+    content: "›";
+    float: right;
+    margin-left: 5px;
+    color: #666;
+  }
+
+  .dropdown-menu.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+  <!-- All Categories Dropdown -->
+  <li class="nav-item dropdown mega-dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="allCategoriesDropdown" role="button"
+       data-bs-toggle="dropdown" aria-expanded="false">
+      All Categories
+    </a>
+
+    <ul class="dropdown-menu category-nav mega-menu" aria-labelledby="allCategoriesDropdown">
+      {% for category in categories %}
+        {% render_category_node category %}
+      {% endfor %}
+    </ul>
+  </li>
+
+  <!-- Extra Nav Link -->
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'become_seller' %}">Become a Seller</a>
+  </li>
+</ul>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const isDesktop = window.innerWidth > 992;
+
+    if (isDesktop) {
+      // Desktop hover behavior
+      const submenus = document.querySelectorAll(".dropdown-submenu");
+      submenus.forEach(submenu => {
+        let hideTimeout;
+        submenu.addEventListener("mouseenter", function () {
+          clearTimeout(hideTimeout);
+          const menu = submenu.querySelector(".dropdown-menu");
+          if (menu) {
+            menu.style.display = "block";
+            menu.style.opacity = "0";
+            menu.style.transform = "translateY(10px)";
+            requestAnimationFrame(() => {
+              menu.style.opacity = "1";
+              menu.style.transform = "translateY(0)";
+            });
+          }
+        });
+        submenu.addEventListener("mouseleave", function () {
+          const menu = submenu.querySelector(".dropdown-menu");
+          if (menu) {
+            hideTimeout = setTimeout(() => {
+              menu.style.opacity = "0";
+              menu.style.transform = "translateY(10px)";
+              setTimeout(() => {
+                menu.style.display = "none";
+              }, 250);
+            }, 200);
+          }
+        });
+      });
+    } else {
+      // Mobile tap-to-expand behavior
+      const dropdownLinks = document.querySelectorAll('.dropdown-submenu > a');
+      dropdownLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const nextMenu = this.nextElementSibling;
+          if (nextMenu && nextMenu.classList.contains('dropdown-menu')) {
+            nextMenu.classList.toggle('show');
+          }
+        });
+      });
+
+      const megaLinks = document.querySelectorAll('.mega-dropdown > a');
+      megaLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const megaMenu = this.nextElementSibling;
+          if (megaMenu && megaMenu.classList.contains('mega-menu')) {
+            megaMenu.style.display = megaMenu.style.display === 'block' ? 'none' : 'block';
+          }
+        });
+      });
+    }
+  });
+</script>

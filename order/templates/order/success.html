@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4 text-center">
+    <h2 class="text-success"> Payment Successful!</h2>
+    <p>Thank you for your purchase. Your order is now being processed.</p>
+
+    <p>Thank you {{ payment.user.username }}!</p>
+    <p>Amount: ₦{{ payment.amount }}</p>
+    <p>Reference: {{ payment.reference }}</p>
+
+    <a href="{% url 'order_detail' order_id=order.id %}" class="btn btn-primary">
+        View Order Details
+    </a>
+    <a href="{% url 'order' %}" class="btn btn-secondary">
+        Back to My Orders
+    </a>
+</div>
+{% endblock %}

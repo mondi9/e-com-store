@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+
+{% block title %}{{ subcategory.name }}{% endblock %}
+
+{% block content %}
+
+<!-- Hover effect for product cards -->
+<style>
+.product-card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+</style>
+
+<div class="container mt-4">
+
+    <!-- Subcategory title & description -->
+    <div class="row mb-4">
+        <div class="col-12">
+            {% if subcategory.name != "Uncategorized" %}
+                 <h2 class="fw-bold bg-warning rounded-1 p-3"> {{ subcategory.name }}</h2>
+            {% else %}
+                   <h2 class="fw-bold bg-warning rounded-1 p-3 ">{{ subcategory.category.name }}</h2>
+            {% endif %}
+            {% if subcategory.description %}
+                <p class="text-muted">{{ subcategory.description }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Products grid -->
+    <div class="row">
+        {% for product in subcategory.products.all %}
+        <div class="col-6 col-md-4 col-lg-3 mb-4">
+            <div class="card h-100 shadow-sm product-card">
+                <a href="{{ product.get_absolute_url }}">
+                    <img src="{{ product.thumbnail.url }}" class="card-img-top" alt="{{ product.name }}">
+                </a>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title mb-1">
+                        <a href="{{ product.get_absolute_url }}" class="text-decoration-none text-dark">
+                            {{ product.name|truncatechars:30 }}
+                        </a>
+                    </h5>
+
+                    <!-- Rating placeholder -->
+                    <div class="mb-2">
+                        {% for i in "12345" %}
+                            <span class="text-warning">&#9733;</span>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Price -->
+                    <p class="card-text text-primary fw-bold mb-2">${{ product.price }}</p>
+
+                    <!-- Stock badge -->
+                    {% if product.quantity > 0 %}
+                        <span class="badge bg-success mb-2">In Stock</span>
+                    {% else %}
+                        <span class="badge bg-danger mb-2">Out of Stock</span>
+                    {% endif %}
+
+                    <!-- Add to cart button -->
+                    <div class="mt-auto">
+                        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-sm btn-warning w-100">
+                            Add to Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-warning">
+                No products found in this subcategory.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Optional: See all products link -->
+    <div class="row mt-3">
+        <div class="col-12 text-center">
+            <a href="{{ subcategory.get_absolute_url }}" class="btn btn-primary fw-bold">
+                See all products →
+            </a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
